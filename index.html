@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刘沛根 Peigen Liu · baconroot</title>
+  <meta name="description" content="刘沛根（baconroot），浙江大学软件学院电子信息博士生，专注大规模多智能体社会仿真、单细胞生物信息 AI 与云边大模型协同推理。">
+  <meta name="theme-color" content="#133621">
+  <meta property="og:title" content="刘沛根 Peigen Liu · baconroot">
+  <meta property="og:description" content="浙江大学电子信息博士生，构建 Agent-Kernel、scRAG（ICDE 2025 Best Demo）与 OpenHospital 等系统。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://baconroot.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">跳至主要内容</a>
+
+  <div class="page-sheet">
+    <!-- HERO: ONE WORD MONUMENT -->
+    <header class="hero" id="top">
+      <nav class="nav wrap" aria-label="主导航">
+        <a class="nav__brand" href="#top">刘沛根 · Peigen Liu</a>
+        <div class="nav__links" id="nav-links">
+          <a class="link" href="#work">研究</a>
+          <a class="link" href="#about">履历</a>
+          <a class="link" href="#contact">联系</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">菜单</button>
+      </nav>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="mobile-menu__inner wrap">
+          <a class="mobile-menu__link" href="#work">代表研究</a>
+          <a class="mobile-menu__link" href="#sandbox">交互实验台</a>
+          <a class="mobile-menu__link" href="#about">关于与履历</a>
+          <a class="mobile-menu__link" href="#publications">论文与系统</a>
+          <a class="mobile-menu__link" href="#contact">联系</a>
+        </div>
+      </div>
+
+      <div class="hero__body wrap">
+        <div class="hero__monument-wrap">
+          <h1 class="hero__monument" data-monument>BACONROOT</h1>
+        </div>
+
+        <div class="hero__lower grid">
+          <div class="hero__intro">
+            <p class="hero__lead" data-load style="--d: 220ms">
+              刘沛根，浙江大学电子信息博士生，构建大规模多智能体仿真与单细胞 AI 系统。
+            </p>
+            <div class="hero__actions" data-load style="--d: 320ms">
+              <a class="button" href="#work">浏览研究</a>
+              <a class="link hero__secondary" href="https://github.com/baconroot" target="_blank" rel="noopener">GitHub 主页</a>
+            </div>
+          </div>
+
+          <aside class="hero__facts" aria-label="研究概览" data-load style="--d: 400ms">
+            <dl class="hero-dl">
+              <div class="hero-dl__item">
+                <dt>单位</dt>
+                <dd>浙江大学软件学院 · 电子信息博士</dd>
+              </div>
+              <div class="hero-dl__item">
+                <dt>代表荣誉</dt>
+                <dd class="nums">ICDE 2025 Best Demo（全球仅两篇）</dd>
+              </div>
+              <div class="hero-dl__item">
+                <dt>开源影响</dt>
+                <dd class="nums">Agent-Kernel · GitHub 595 Stars</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- SECTION 1: WORK, TITLE TORN AT THE SEAM -->
+      <section class="work" id="work" aria-labelledby="work-heading">
+        <div class="work__intro wrap">
+          <h2 class="head" id="work-heading">代表研究</h2>
+          <p class="work__sub muted">
+            四套核心系统的手绘档案图板：微内核多智能体、单细胞检索、本体医疗演练与云边树搜索。
+          </p>
+        </div>
+
+        <div class="work__stack">
+          <!-- Project 1: Agent-Kernel -->
+          <article class="seam-plate" data-seam>
+            <div class="seam-plate__stage">
+              <div class="seam-plate__pane seam-plate__pane--left">
+                <img src="assets/plates/agent-kernel-left.jpg" width="864" height="1152" fetchpriority="high" decoding="async"
+                     alt="赛博浙大万级多智能体校园仿真俯视手绘金墨图板">
+              </div>
+              <div class="seam-plate__pane seam-plate__pane--right">
+                <img src="assets/plates/agent-kernel-right.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="Agent-Kernel 微内核插件架构与群体演化手绘示意板">
+              </div>
+
+              <div class="seam-plate__center">
+                <div class="seam-plate__scrim">
+                  <h3 class="seam-plate__title">
+                    <span class="seam-plate__half seam-plate__half--left">AGENT-KERNEL</span>
+                    <span class="seam-plate__half seam-plate__half--right" aria-hidden="true">AGENT-KERNEL</span>
+                  </h3>
+                  <p class="seam-plate__meta nums">
+                    微内核万级多智能体仿真框架 · Nature Comp. Sci.（在投）· 学生一作 · 595 Stars
+                  </p>
+                  <p class="seam-plate__brief">
+                    6 人周构建“赛博 ZJU”万级智能体校园，支撑 Universe-25 群体演化与运行时实时干预。
+                  </p>
+                  <div class="seam-plate__links">
+                    <a class="link seam-plate__link" href="https://github.com/ZJU-LLMs/Agent-Kernel" target="_blank" rel="noopener">GitHub 源码 →</a>
+                    <a class="link seam-plate__link" href="https://arxiv.org/abs/2512.01610" target="_blank" rel="noopener">arXiv 论文</a>
+                    <a class="link seam-plate__link" href="https://www.agent-kernel.tech" target="_blank" rel="noopener">项目主页</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: scRAG -->
+          <article class="seam-plate" data-seam>
+            <div class="seam-plate__stage">
+              <div class="seam-plate__pane seam-plate__pane--left">
+                <img src="assets/plates/scrag-left.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="单细胞转录组聚类与新细胞发现手绘博物金墨图板">
+              </div>
+              <div class="seam-plate__pane seam-plate__pane--right">
+                <img src="assets/plates/scrag-right.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="GPU 向量检索树与大模型纠错闭环手绘结构图板">
+              </div>
+
+              <div class="seam-plate__center">
+                <div class="seam-plate__scrim">
+                  <h3 class="seam-plate__title">
+                    <span class="seam-plate__half seam-plate__half--left">SCRAG</span>
+                    <span class="seam-plate__half seam-plate__half--right" aria-hidden="true">SCRAG</span>
+                  </h3>
+                  <p class="seam-plate__meta nums">
+                    单细胞 RNA 测序检索增强系统 · ICDE 2025 Best Demo（全球仅两篇）· 学生一作
+                  </p>
+                  <p class="seam-plate__brief">
+                    GPU 加速海量细胞图谱向量检索，索引构建提速 20 倍、搜索提速 3 倍以上，消除批次效应并发现新细胞类型。
+                  </p>
+                  <div class="seam-plate__links">
+                    <a class="link seam-plate__link" href="#sandbox" data-jump-mode="scrag">在实验台体验 →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: OpenHospital -->
+          <article class="seam-plate" data-seam>
+            <div class="seam-plate__stage">
+              <div class="seam-plate__pane seam-plate__pane--left">
+                <img src="assets/plates/openhospital-left.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="OpenHospital 医疗沙盒剖面建筑手绘金墨图板">
+              </div>
+              <div class="seam-plate__pane seam-plate__pane--right">
+                <img src="assets/plates/openhospital-right.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="本体范式 AI 医患动态博弈演化手绘器物图板">
+              </div>
+
+              <div class="seam-plate__center">
+                <div class="seam-plate__scrim">
+                  <h3 class="seam-plate__title">
+                    <span class="seam-plate__half seam-plate__half--left">OPENHOSPITAL</span>
+                    <span class="seam-plate__half seam-plate__half--right" aria-hidden="true">OPENHOSPITAL</span>
+                  </h3>
+                  <p class="seam-plate__meta nums">
+                    “本体”范式大模型群体智能演练场 · arXiv 2026 · 学生一作 · 浙江卫视报道
+                  </p>
+                  <p class="seam-plate__brief">
+                    让 AI 医生与独立人格 AI 患者动态博弈实现数据自产生；联合魔搭举办全国百余高校碳硅 AI 诊疗挑战赛。
+                  </p>
+                  <div class="seam-plate__links">
+                    <a class="link seam-plate__link" href="https://arxiv.org/abs/2603.14771" target="_blank" rel="noopener">arXiv 论文 →</a>
+                    <a class="link seam-plate__link" href="#sandbox" data-jump-mode="openhospital">在实验台体验</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: G-Boost -->
+          <article class="seam-plate" data-seam>
+            <div class="seam-plate__stage">
+              <div class="seam-plate__pane seam-plate__pane--left">
+                <img src="assets/plates/gboost-left.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="云端大模型与边侧轻量设备协同遥测手绘风景图板">
+              </div>
+              <div class="seam-plate__pane seam-plate__pane--right">
+                <img src="assets/plates/gboost-right.jpg" width="864" height="1152" loading="lazy" decoding="async"
+                     alt="PRM 与 MCTS 蒙特卡洛树搜索协同推理手绘分支图板">
+              </div>
+
+              <div class="seam-plate__center">
+                <div class="seam-plate__scrim">
+                  <h3 class="seam-plate__title">
+                    <span class="seam-plate__half seam-plate__half--left">G-BOOST</span>
+                    <span class="seam-plate__half seam-plate__half--right" aria-hidden="true">G-BOOST</span>
+                  </h3>
+                  <p class="seam-plate__meta">
+                    面向边侧小模型性能增强的大小模型协同方法 · 电子学报（CCF&#8209;A）· 学生一作
+                  </p>
+                  <p class="seam-plate__brief">
+                    以 PRM 与 MCTS 将推理建模为树搜索，按步动态切换边侧独立与云边融合推理，免更新参数增强小模型能力。
+                  </p>
+                  <div class="seam-plate__links">
+                    <a class="link seam-plate__link" href="#publications">查看全部六篇论文 →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SHOWCASE, SQUARE PLATE AND SPARE TEXT (LIVE THING) -->
+      <section class="showcase section" id="sandbox" aria-labelledby="sandbox-heading">
+        <div class="showcase__grid wrap">
+          <div class="showcase__left" data-reveal>
+            <div class="plate-stage" id="plate-stage">
+              <img class="plate-stage__fallback" src="assets/plates/sandbox-plate.jpg" width="1024" height="1024" loading="lazy" decoding="async"
+                   alt="手绘金墨微内核多智能体交互实验画板">
+              <canvas class="plate-stage__canvas" id="sandbox-canvas" aria-label="可点击注入实时干预的手绘仿真画板"></canvas>
+              <svg class="plate-stage__reticle" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="0.65" opacity="0.5"/>
+                <circle cx="50" cy="50" r="1.2" fill="currentColor" opacity="0.8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="showcase__right" data-reveal style="--d: 90ms">
+            <div class="showcase__top">
+              <div class="tabs" role="tablist" aria-label="切换仿真模式">
+                <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mode="agent-kernel">Agent-Kernel</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-mode="openhospital">OpenHospital</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-mode="scrag">scRAG</button>
+              </div>
+            </div>
+
+            <div class="showcase__body">
+              <h2 class="head showcase__section-title" id="sandbox-heading">交互实验台</h2>
+              <h3 class="showcase__title" id="sandbox-title">万级智能体实时干预</h3>
+              <p class="showcase__desc" id="sandbox-desc">
+                点击左侧手绘画板任意位置，向正在运行的微内核世界投放一次环境事件，观察自主智能体的路径重组与群体聚合。
+              </p>
+              <p class="showcase__stat nums muted" id="sandbox-stat">
+                活跃节点 46 · 仿真步 0 · 运行时干预 0 次
+              </p>
+            </div>
+
+            <div class="showcase__actions">
+              <button class="action-cell action-cell--primary" type="button" id="sandbox-pulse">注入实时干预</button>
+              <button class="action-cell action-cell--secondary" type="button" id="sandbox-reset">重置实验画板</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ABOUT, SIDE FACTS AND WIDE PARAGRAPH -->
+      <section class="about section" id="about" aria-labelledby="about-heading">
+        <div class="wrap">
+          <div class="about__header" data-reveal>
+            <h2 class="head" id="about-heading">关于与履历</h2>
+          </div>
+
+          <div class="about__row about__row--bio">
+            <dl class="side-facts" data-reveal>
+              <div class="side-facts__item">
+                <dt>坐标</dt>
+                <dd>杭州 · 浙江大学</dd>
+              </div>
+              <div class="side-facts__item">
+                <dt>方向</dt>
+                <dd>多智能体 · AI4Science</dd>
+              </div>
+              <div class="side-facts__item">
+                <dt>成绩</dt>
+                <dd class="nums">本科 1/61 · CCF&#8209;A ×3</dd>
+              </div>
+            </dl>
+
+            <p class="about__paragraph" data-reveal style="--d: 90ms">
+              刘沛根（baconroot），浙江大学软件学院电子信息博士生，本科以综合第一（1/61）保研自上海大学智能科学与技术专业。长期聚焦大规模多智能体社会仿真、单细胞生物信息智能分析与云边大模型协同推理，先后在阿里云飞天 Token Foundry 与上海得物完成核心框架与 RAG 系统落地。
+            </p>
+          </div>
+
+          <div class="about__row about__row--records">
+            <p class="about__label" data-reveal>轨迹与荣誉</p>
+
+            <div class="about__columns">
+              <div class="record-col" data-reveal style="--d: 70ms">
+                <h3 class="record-col__head">教育与实习</h3>
+                <ul class="record-list">
+                  <li class="record-list__item">
+                    <span>浙江大学 · 软件学院 电子信息博士</span>
+                    <span class="muted nums">2024–至今</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>阿里云飞天 · Token Foundry Infra &amp; 模型增强</span>
+                    <span class="muted nums">2025–2026</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>上海得物 · 数据智能研发（供应链 RAG）</span>
+                    <span class="muted nums">2023–2024</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>上海大学 · 智能科学与技术（1/61 保研）</span>
+                    <span class="muted nums">2020–2024</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="record-col" data-reveal style="--d: 140ms">
+                <h3 class="record-col__head">荣誉与工程成果</h3>
+                <ul class="record-list">
+                  <li class="record-list__item">
+                    <span>ICDE 2025 Best Demo Paper（全球仅两篇）</span>
+                    <span class="muted nums">2025</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>阿里魔搭碳硅 AI 诊疗挑战赛联合主办（百余队伍）</span>
+                    <span class="muted nums">2026</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>浙江卫视、宁波晚报专题亮点报道</span>
+                    <span class="muted nums">2026</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>2.9 万篇文献 Marker Gene 挖掘（42 万+ 关系，94%+ 覆盖）</span>
+                    <span class="muted nums">2025</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>浙江大学优秀研究生、五好研究生</span>
+                    <span class="muted nums">2025</span>
+                  </li>
+                  <li class="record-list__item">
+                    <span>上海市优秀毕业生、学业一等奖学金</span>
+                    <span class="muted nums">2024</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LIST, ONE ITEM PER POSTER LINE -->
+      <section class="poster-list section" id="publications" aria-labelledby="pub-heading">
+        <div class="wrap">
+          <div class="poster-list__header" data-reveal>
+            <h2 class="head" id="pub-heading">论文与系统</h2>
+            <p class="muted poster-list__hint">点击任意条目展开技术摘要与链接</p>
+          </div>
+
+          <ul class="poster-items">
+            <li class="poster-item" data-reveal style="--d: 0ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">AGENT-KERNEL</span>
+                <span class="poster-row__detail nums">Nature Comp. Sci.（在投）· 学生一作 · 595 Stars</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>模块化微内核分布式多智能体仿真框架，支持运行时环境调整与实时干预；6 人周构建“赛博 ZJU”万级智能体校园并支撑 Universe-25 群体演化实验。</p>
+                  <div class="poster-panel__links">
+                    <a class="link" href="https://github.com/ZJU-LLMs/Agent-Kernel" target="_blank" rel="noopener">GitHub</a>
+                    <a class="link" href="https://arxiv.org/abs/2512.01610" target="_blank" rel="noopener">arXiv</a>
+                    <a class="link" href="https://www.agent-kernel.tech" target="_blank" rel="noopener">主页</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="poster-item" data-reveal style="--d: 55ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">SCRAG</span>
+                <span class="poster-row__detail nums">ICDE 2025 Best Demo（CCF&#8209;A）· 学生一作 · 20× 索引</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>面向单细胞测序数据的 GPU 向量检索增强系统，索引构建与搜索效率较传统 CPU M-Tree 分别提升 20 倍与 3 倍以上，结合 LLM 纠正分类错误并发现新细胞类型。获 ICDE 2025 Best Demo Paper（全球仅两篇）。</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="poster-item" data-reveal style="--d: 110ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">OPENHOSPITAL</span>
+                <span class="poster-row__detail nums">arXiv 2026 · 学生一作 · 百余高校参赛</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>开创“本体”（Thing-in-itself）交互范式的医疗群体智能沙盒，让 AI 医生与独立人格 AI 患者博弈实现数据自产生与能力演化；获浙江卫视、宁波晚报报道，并与魔搭社区合办碳硅 AI 诊疗挑战赛。</p>
+                  <div class="poster-panel__links">
+                    <a class="link" href="https://arxiv.org/abs/2603.14771" target="_blank" rel="noopener">arXiv</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="poster-item" data-reveal style="--d: 165ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">G-BOOST</span>
+                <span class="poster-row__detail">电子学报（CCF&#8209;A）· 学生一作 · 云边协同</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>面向已部署边侧垂域小模型的云边协同推理框架，以 PRM 与 MCTS 将推理建模为树搜索，按步动态切换边侧 SLM 独立或 SLM-LLM 融合推理，免更新参数即可增强复杂推理能力。</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="poster-item" data-reveal style="--d: 220ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">SCAGENT</span>
+                <span class="poster-row__detail nums">Cell Patterns（在投）· 学生二作 · +6.73% F1</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>基于 LLM 的通用单细胞类型注释自主智能体，支持跨组织泛化与自动发现新细胞类型；在 164 种细胞类型、35 个组织近百万条数据上 macro F1 较次优方法提升 6.73%。</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="poster-item" data-reveal style="--d: 275ms">
+              <button class="poster-row" type="button" aria-expanded="false">
+                <span class="poster-row__name">TRUEAI</span>
+                <span class="poster-row__detail nums">CSCW 2025（CCF&#8209;A）· 学生二作 · −34.4% 转发</span>
+              </button>
+              <div class="poster-panel" hidden>
+                <div class="poster-panel__inner">
+                  <p>主导设计双智能体（Dual-Agent）与 RAG 自动化多步新闻鉴伪链路，配合实时干预弹窗，在老年社交媒体用户群体中将虚假新闻转发率降低逾 34.4%。</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CONTACT, ADDRESS IN DISPLAY ROWS -->
+      <section class="contact" id="contact" aria-labelledby="contact-heading">
+        <div class="contact__header wrap" data-reveal>
+          <h2 class="head" id="contact-heading">联系</h2>
+        </div>
+
+        <div class="contact__rows">
+          <div class="contact-row contact-row--surface" data-reveal>
+            <div class="contact-row__inner wrap grid">
+              <span class="contact-row__text">浙江大学 · 软件学院 · 杭州</span>
+              <span class="contact-row__meta">
+                <span class="contact-row__tag muted">求是园 · 玉泉 / 紫金港</span>
+                <img class="contact-row__emblem" src="assets/plates/zju-emblem.jpg" width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="手绘金墨求是鹰羽与西湖柳枝徽记">
+              </span>
+            </div>
+          </div>
+
+          <a class="contact-row contact-row--bg" href="mailto:peigenliu@zju.edu.cn" data-reveal>
+            <div class="contact-row__inner wrap grid">
+              <span class="contact-row__text">peigenliu@zju.edu.cn</span>
+              <span class="contact-row__meta">
+                <span class="contact-row__tag muted">学术邮箱 · 论文与合作</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="contact-row contact-row--surface" href="mailto:bacon_root@outlook.com" data-reveal>
+            <div class="contact-row__inner wrap grid">
+              <span class="contact-row__text">bacon_root@outlook.com</span>
+              <span class="contact-row__meta">
+                <span class="contact-row__tag muted">个人邮箱 · 日常联系</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="contact-row contact-row--bg" href="https://github.com/baconroot" target="_blank" rel="noopener" data-reveal>
+            <div class="contact-row__inner wrap grid">
+              <span class="contact-row__text">github.com/baconroot</span>
+              <span class="contact-row__meta">
+                <span class="contact-row__tag muted">开源主页 · 代码与框架</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="contact-row contact-row--cta" href="mailto:peigenliu@zju.edu.cn?subject=Hello%20Peigen" data-reveal>
+            <div class="contact-row__inner wrap grid">
+              <span class="contact-row__greet">
+                <span class="contact-row__text">写信交流</span>
+                <span class="contact-row__orb" aria-hidden="true">→</span>
+              </span>
+              <span class="contact-row__meta">
+                <span class="contact-row__tag">欢迎探讨多智能体仿真与 AI4Science</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SECTION 6: FOOTER, INVERTED COLUMNS ABOVE AND WORDMARK BELOW -->
+  <footer class="footer" aria-label="页脚">
+    <div class="footer__top wrap grid">
+      <div class="footer__col">
+        <p class="footer__col-head">刘沛根 Peigen Liu</p>
+        <p class="footer__col-item">浙江大学软件学院</p>
+        <p class="footer__col-item">电子信息博士生</p>
+        <p class="footer__col-item">杭州，中国</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__col-head">导航</p>
+        <a class="link footer__col-item" href="#work">代表研究</a>
+        <a class="link footer__col-item" href="#sandbox">交互实验台</a>
+        <a class="link footer__col-item" href="#about">关于与履历</a>
+        <a class="link footer__col-item" href="#publications">论文与系统</a>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__col-head">代表工作</p>
+        <a class="link footer__col-item" href="https://github.com/ZJU-LLMs/Agent-Kernel" target="_blank" rel="noopener">Agent-Kernel</a>
+        <a class="link footer__col-item" href="https://arxiv.org/abs/2603.14771" target="_blank" rel="noopener">OpenHospital</a>
+        <a class="link footer__col-item" href="#publications">scRAG · ICDE Best Demo</a>
+        <a class="link footer__col-item" href="#publications">G-Boost · TrueAI</a>
+      </div>
+
+      <div class="footer__col footer__col--wide">
+        <p class="footer__col-head">联系</p>
+        <a class="link footer__col-item" href="mailto:peigenliu@zju.edu.cn">peigenliu@zju.edu.cn</a>
+        <a class="link footer__col-item" href="mailto:bacon_root@outlook.com">bacon_root@outlook.com</a>
+        <a class="link footer__col-item" href="https://github.com/baconroot" target="_blank" rel="noopener">github.com/baconroot</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom wrap">
+      <svg class="footer__wordmark" data-footer-wordmark viewBox="0 0 1120 170" role="img" aria-label="BACONROOT">
+        <text x="560" y="148" text-anchor="middle" textLength="1116" lengthAdjust="spacingAndGlyphs">BACONROOT</text>
+      </svg>
+      <p class="footer__legal">© 2026 刘沛根 Peigen Liu · baconroot.github.io · 定制手绘金墨图板与静态网页</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
