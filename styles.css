@@ -595,4 +595,73 @@ html:lang(en) .degree { letter-spacing: 0; }
 @media print {
   .work-row, .paper-row, .award-group { break-inside: avoid; }
   .degree, #shu-name .degree, .award-group + .award-group .degree { color: var(--ink); background: none; padding: 0; }
+  .margin-sky, .sky-toggle { display: none !important; }
+}
+
+/* Margin soaring eagles & academy quill cursor (desktop margins only). */
+.margin-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.mast, main.measure, footer.measure {
+  position: relative;
+  z-index: 1;
+}
+.sky-toggle {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 36px;
+  padding: .34rem .78rem .34rem .62rem;
+  background: rgba(251, 250, 246, .9);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--quiet);
+  font-size: .78rem;
+  line-height: 1;
+  letter-spacing: .02em;
+  transition: color var(--hover) ease, border-color var(--hover) ease, background-color var(--hover) ease, transform 140ms var(--ease-out);
+}
+.sky-toggle svg {
+  width: .92rem;
+  height: .92rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.sky-toggle .sky-toggle-play {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+.sky-toggle[aria-pressed="true"] .sky-toggle-pause { display: none; }
+.sky-toggle[aria-pressed="true"] .sky-toggle-play { display: block; }
+.sky-toggle:active { transform: scale(.96); }
+
+@media (hover: hover) and (pointer: fine) {
+  html, body {
+    cursor: url("assets/art/quill.svg") 2 30, auto;
+  }
+  a, button, summary, [role="button"], .seal {
+    cursor: url("assets/art/quill-pointer.svg") 2 30, pointer;
+  }
+  .sky-toggle:hover {
+    color: var(--ink);
+    border-color: var(--brass);
+    background: var(--paper);
+  }
+}
+@media (max-width: 73.74rem) {
+  .margin-sky, .sky-toggle { display: none !important; }
 }

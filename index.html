@@ -16,10 +16,11 @@
   <meta name="theme-color" content="#fbfaf6">
   <meta property="og:title" content="刘沛根"><meta property="og:description" content="浙江大学软件学院博士生 · Agent-Kernel 核心贡献者 · ICDE 2025 最佳演示论文奖"><meta property="og:type" content="profile"><meta property="og:url" content="https://baconroot.github.io/"><meta property="og:image" content="https://baconroot.github.io/assets/art/academy.jpg">
   <link rel="icon" href="favicon.svg?v=archive-5" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=heading-1">
-  <script src="app.js?v=name-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=eagles-1">
+  <script src="app.js?v=eagles-1" defer></script>
 </head>
 <body id="top">
+  <canvas class="margin-sky" id="margin-sky" aria-hidden="true"></canvas>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-mail" viewBox="0 0 24 24">
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
@@ -248,5 +249,12 @@
     </div>
     <a class="to-top" href="#top" data-en="Back to top ↑">回到顶部 ↑</a>
   </footer>
+  <button class="sky-toggle" type="button" id="sky-toggle" aria-pressed="false" aria-label="暂停两侧飞鹰动效" data-label="Pause margin eagles" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="sky-toggle-pause" d="M8.5 6.5v11M15.5 6.5v11"/>
+      <path class="sky-toggle-play" d="M8.5 6.5 17.5 12l-9 5.5Z"/>
+    </svg>
+    <span class="sky-toggle-text" data-en="Pause eagles">暂停飞鹰</span>
+  </button>
 </body>
 </html>
