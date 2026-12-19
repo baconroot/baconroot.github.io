@@ -2,163 +2,140 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>刘沛根 · Peigen Liu</title>
-  <meta name="description" content="刘沛根，浙江大学软件学院博士生。研究多智能体社会仿真、单细胞数据分析和云边协同推理。">
-  <meta name="theme-color" content="#fbfaf6">
-  <link rel="canonical" href="https://baconroot.github.io/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>刘沛根 · 魔法档案</title>
+  <meta name="description" content="刘沛根的个人学术档案：教育经历、科研项目、实习经历与获奖情况。">
+  <meta name="theme-color" content="#10253c">
+  <meta property="og:title" content="刘沛根 · Peigen Liu">
+  <meta property="og:description" content="浙江大学软件学院电子信息博士生 · 多智能体社会仿真与 AI4Science">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://baconroot.github.io/">
-  <meta property="og:title" content="刘沛根 · Peigen Liu">
-  <meta property="og:description" content="浙江大学软件学院博士生 · 多智能体社会仿真与单细胞数据分析">
-  <meta property="og:image" content="https://baconroot.github.io/assets/art/academy.jpg">
-  <meta property="og:image:alt" content="一只携信的猫头鹰飞过湖边的学院">
-  <meta property="og:image:width" content="1248">
-  <meta property="og:image:height" content="832">
-  <link rel="icon" href="favicon.svg?v=academy" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=academy">
-  <script src="app.js?v=academy" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/art/academy.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=dossier-2">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="app.js?v=dossier-2" defer></script>
 </head>
-<body id="top">
-  <a class="skip" href="#main" data-en="Skip to content">跳至正文</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mail" viewBox="0 0 24 24">
-      <rect x="2.2" y="4.5" width="19.6" height="15" rx="2.2"/>
-      <path d="m3 6 8 6.1q1 .8 2 0L21 6m-18 12 6-6.3m12 6.3-6-6.3"/>
-    </symbol>
-    <symbol id="github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.74.4-1.25.74-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.45 4.45 0 0 1 1.19 3.1c0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
-    </symbol>
-    <symbol id="out" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
-    <symbol id="up" viewBox="0 0 20 20"><path d="M10 17V3m-6 6 6-6 6 6"/></symbol>
-    <symbol id="prize" viewBox="0 0 24 24">
-      <path d="M6 3h12v4c0 12-12 12-12 0V3Zm0 2H2q0 6 5 6m11-6h4q0 6-5 6m-5 5v4m-5 1h10"/>
-    </symbol>
-    <symbol id="spark" viewBox="-12 -12 24 24"><path d="M0-12C1-3 2-1 10 0 2 1 1 3 0 12-1 3-2 1-10 0-2-1-1-3 0-12Z"/></symbol>
-  </svg>
-
-  <header class="mast measure">
-    <a class="signature" href="#top" aria-label="baconroot"><img src="favicon.svg" width="35" height="35" alt=""><span>baconroot</span></a>
-    <nav aria-label="主导航" data-label="Main navigation">
-      <a href="#work" data-en="Research">研究</a>
-      <a href="#about" data-en="Experience">经历</a>
-      <a href="#contact" data-en="Contact">联系</a>
-      <button class="language" type="button" aria-label="Switch to English" hidden>EN</button>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="magic-shell">
+    <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+    <header class="topbar" id="top">
+      <a class="brand" href="#top" aria-label="返回页首">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">BACONROOT</span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="#education"><span class="nav-index">I</span>教育</a>
+        <a href="#research"><span class="nav-index">II</span>科研</a>
+        <a href="#experience"><span class="nav-index">III</span>实习</a>
+        <a href="#honors"><span class="nav-index">IV</span>获奖</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="打开页面导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" hidden aria-label="移动端页面导航">
+      <a href="#education">教育经历 <em>I</em></a>
+      <a href="#research">科研项目 <em>II</em></a>
+      <a href="#experience">实习经历 <em>III</em></a>
+      <a href="#honors">获奖情况 <em>IV</em></a>
     </nav>
-  </header>
-  <main class="measure" id="main">
-    <section class="intro" aria-labelledby="name">
-      <div class="intro-copy">
-        <h1 id="name"><span lang="en">Peigen Liu</span><span lang="zh-CN">刘沛根</span></h1>
-        <p data-en="I’m a PhD student at Zhejiang University’s School of Software Technology. I study multi-agent simulation and single-cell data analysis.">我是浙江大学软件学院的博士生，研究多智能体仿真和单细胞数据分析。</p>
-        <div class="addresses">
-          <a href="mailto:peigenliu@zju.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>peigenliu@zju.edu.cn</a>
-          <a href="https://github.com/baconroot"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
-        </div>
-      </div>
-      <div class="frontispiece">
-        <picture>
-          <source type="image/webp" srcset="assets/art/academy.webp">
-          <img src="assets/art/academy.jpg" width="1248" height="832" fetchpriority="high" alt="猫头鹰带着一封蜡封信飞过湖畔学院" data-alt="A barn owl flies past a lakeside college carrying a wax-sealed letter.">
-        </picture>
-        <svg class="sky" aria-hidden="true" viewBox="0 0 1248 832">
-          <defs>
-            <path id="flight" d="M328 687Q215 766 142 749C20 723 114 616 128 680C144 749-28 770-104 701" pathLength="1"/>
-            <mask id="ink" maskUnits="userSpaceOnUse" x="-110" y="620" width="460" height="180">
-              <use href="#flight" class="stroke" fill="none" stroke="white" stroke-width="10"/>
-            </mask>
-          </defs>
-          <use href="#flight" class="trail" mask="url(#ink)"/>
-          <use class="glint" href="#spark" x="514" y="271" width="36" height="46"/>
-          <use class="glint" href="#spark" x="683" y="137" width="28" height="33"/>
-          <use class="glint" href="#spark" x="852" y="157" width="42" height="56"/>
-          <use class="glint" href="#spark" x="1014" y="259" width="22" height="30"/>
-        </svg>
-        <a class="seal" href="mailto:peigenliu@zju.edu.cn" aria-label="给刘沛根写信" data-label="Email Peigen Liu"></a>
-      </div>
-    </section>
-    <section id="work" aria-labelledby="publications">
-      <h2 id="publications"><span data-en="Selected research">代表研究</span></h2>
-      <article class="entry">
-        <img class="spot" src="assets/art/kernel.webp" width="448" height="448" alt="">
-        <div>
-          <div class="heading">
-            <h3><a href="https://arxiv.org/abs/2512.01610">Agent-Kernel</a></h3>
-            <span class="venue">arXiv · 2025</span>
-          </div>
-          <p data-en="We simulate daily life on a virtual campus with 10,000 agents and study how changes in their surroundings affect group behavior.">在「赛博浙大」里模拟上万名智能体的日常，观察校园环境变化如何影响群体行为。</p>
-          <div class="refs">
-            <a href="https://arxiv.org/abs/2512.01610"><span data-en="Paper">论文</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
-            <a href="https://github.com/ZJU-LLMs/Agent-Kernel"><span data-en="Code">代码</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>PERSONAL ACADEMIC ARCHIVE <span class="eyebrow-year">2026</span></p>
+          <h1 id="hero-title"><span class="hero-name-cn">刘沛根</span><span class="hero-name-en">PEIGEN LIU</span></h1>
+          <p class="hero-role">浙江大学软件学院 · 电子信息博士生</p>
+          <p class="hero-note">研究多智能体社会仿真、单细胞生物信息智能分析与云边大模型协同推理。</p>
+          <div class="hero-links">
+            <a href="mailto:bacon_root@outlook.com" class="ribbon-link"><span>写一封信</span><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/baconroot" target="_blank" rel="noopener" class="quiet-link">GitHub 主页 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </article>
-      <article class="entry">
-        <img class="spot" src="assets/art/hospital.webp" width="448" height="448" alt="">
-        <div>
-          <div class="heading">
-            <h3><a href="https://arxiv.org/abs/2603.14771">OpenHospital</a></h3>
-            <span class="venue">arXiv · 2026</span>
-          </div>
-          <p data-en="Doctor and patient agents simulate consultations in a virtual hospital, where we evaluate how well teams of doctors work together.">让医生和患者智能体在虚拟医院里模拟问诊，评估多名医生协作诊疗的效果。</p>
-          <div class="refs">
-            <a href="https://arxiv.org/abs/2603.14771"><span data-en="Paper">论文</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+        <div class="hero-art" data-parallax>
+          <img src="assets/art/academy.webp" width="1248" height="832" alt="一只猫头鹰衔着蜡封信飞过湖畔学院" fetchpriority="high">
+          <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+          <span class="hero-caption">A letter from the north tower</span>
         </div>
-      </article>
-      <article class="entry">
-        <img class="spot" src="assets/art/cells.webp" width="448" height="448" loading="lazy" alt="">
-        <div>
-          <div class="heading">
-            <h3><a href="https://doi.org/10.1109/ICDE65448.2025.00352">scRAG</a></h3>
-            <span class="venue award"><svg aria-hidden="true"><use href="#prize"/></svg>ICDE 2025 · Best Demo Award</span>
-          </div>
-          <p data-en="We search a cell atlas for similar gene expression profiles. A language model uses those matches to check cell labels and flag potential new cell types.">从细胞图谱中检索基因表达相近的细胞，再用大模型核对分类，寻找可能的新细胞类型。</p>
-          <div class="refs">
-            <a href="https://doi.org/10.1109/ICDE65448.2025.00352"><span data-en="Paper">论文</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <details class="more">
-        <summary><span data-en="More research">更多研究</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
-        <div class="more-list">
-          <article>
-            <div class="heading"><h3>G-Boost</h3><span class="venue" data-en="Acta Electronica Sinica">电子学报</span></div>
-            <p data-en="A small on-device model uses tree search to decide when to ask a larger cloud model for help.">用树搜索逐步判断，哪些推理步骤可以在设备上完成，哪些需要云端大模型协助。</p>
-          </article>
-          <article>
-            <div class="heading"><h3>scAgent</h3><span class="venue" data-en="Under review">在投</span></div>
-            <p data-en="A language agent identifies cell types across tissues and flags cells that do not match known categories.">让智能体跨组织识别细胞类型，并标记现有分类无法解释的细胞。</p>
-          </article>
-          <article>
-            <div class="heading">
-              <h3><a href="https://doi.org/10.1145/3715070.3749243">TrueAI<svg class="out" aria-hidden="true"><use href="#out"/></svg></a></h3>
-              <span class="venue">CSCW Companion · 2025</span>
+        <div class="hero-corner hero-corner-left">杭州 · 中国</div>
+        <div class="hero-corner hero-corner-right">求是园 / 紫金港</div>
+      </section>
+
+      <section class="education section-block" id="education" aria-labelledby="education-title">
+        <div class="section-kicker"><span>01</span><i></i><span>THE ACADEMIC HOUSE</span></div>
+        <div class="section-heading-row"><h2 id="education-title">教育经历</h2><p>两个校徽，标记两段求学旅程。</p></div>
+        <div class="school-grid">
+          <article class="school-card flip-card" tabindex="0" aria-label="浙江大学教育经历卡片">
+            <div class="school-card-inner">
+              <div class="school-face school-front">
+                <span class="crest-label">ZJU · 01</span>
+                <div class="shield shield-zju"><span class="shield-star">✦</span><img src="assets/crests/zju.webp" alt="浙江大学校徽"><span class="shield-ribbon">ZHEJIANG UNIVERSITY</span></div>
+                <div class="school-title"><h3>浙江大学</h3><span>985 · 211 · 双一流</span></div>
+                <p>软件学院 · 电子信息 · 博士</p><time>2024.09 — 至今</time>
+                <span class="flip-hint">点击翻面 · 查看荣誉</span>
+              </div>
+              <div class="school-face school-back"><span class="crest-label">FIELD NOTES</span><h3>浙江大学</h3><p>主要荣誉：优秀研究生、五好研究生等</p><span class="back-mark">Z</span></div>
             </div>
-            <p data-en="Two agents identify claims in news stories and cross-check the evidence to help older readers decide what to share.">两个智能体分工提问、查证，帮助老年读者在转发新闻前核实关键说法。</p>
+          </article>
+          <article class="school-card flip-card" tabindex="0" aria-label="上海大学教育经历卡片">
+            <div class="school-card-inner">
+              <div class="school-face school-front">
+                <span class="crest-label">SHU · 02</span>
+                <div class="shield shield-shu"><span class="shield-star">✦</span><img src="assets/crests/shu.webp" alt="上海大学校徽"><span class="shield-ribbon">SHANGHAI UNIVERSITY</span></div>
+                <div class="school-title"><h3>上海大学</h3><span>211 · 双一流</span></div>
+                <p>计算机工程与科学学院 · 智能科学与技术 · 本科</p><time>2020.09 — 2024.07</time>
+                <span class="flip-hint">点击翻面 · 查看荣誉</span>
+              </div>
+              <div class="school-face school-back"><span class="crest-label">FIELD NOTES</span><h3>上海大学</h3><p>综合排名：1/61 （保研）<br>英语六级：560<br>主要荣誉：上海市优秀毕业生、优秀学生、学业一等奖学金、领导力奖学金等</p><span class="back-mark">S</span></div>
+            </div>
           </article>
         </div>
-      </details>
-    </section>
-    <section id="about" aria-labelledby="experience">
-      <h2 id="experience"><span data-en="Experience">经历</span></h2>
-      <ul class="history">
-        <li><strong data-en="Zhejiang University">浙江大学</strong><span data-en="PhD student in Electronic Information">软件学院 · 电子信息博士生</span><span class="date" data-en="Sep 2024 – Present">2024.09 — 至今</span></li>
-        <li><strong data-en="Alibaba Cloud">阿里云</strong><span data-en="Token Foundry · Infrastructure and model enhancement intern">Token Foundry · 模型增强与基础设施</span><span class="date" data-en="Feb 2025 – Oct 2026">2025.02 — 2026.10</span></li>
-        <li><strong data-en="Dewu">得物</strong><span data-en="Data intelligence engineering intern">数据智能研发实习</span><span class="date" data-en="Oct 2023 – Jan 2024">2023.10 — 2024.01</span></li>
-        <li><strong data-en="Shanghai University">上海大学</strong><span data-en="Bachelor’s in Intelligence Science and Technology">智能科学与技术本科</span><span class="date" data-en="Sep 2020 – Jul 2024">2020.09 — 2024.07</span></li>
-      </ul>
-    </section>
-  </main>
-  <footer class="measure" id="contact">
-    <div class="correspondence">
-      <h2><span data-en="Contact">联系</span></h2>
-      <div class="addresses">
-        <a href="mailto:peigenliu@zju.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>peigenliu@zju.edu.cn</a>
-        <a href="mailto:bacon_root@outlook.com">bacon_root@outlook.com</a>
-      </div>
-    </div>
-    <a class="to-top" href="#top"><span data-en="Back to top">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
-  </footer>
+      </section>
+
+      <section class="research section-block" id="research" aria-labelledby="research-title">
+        <div class="section-kicker"><span>02</span><i></i><span>THE RESEARCH WING</span></div>
+        <div class="section-heading-row"><h2 id="research-title">科研项目</h2><p>把简历里的技术线索，放回它们真正发生的地方。</p></div>
+        <div class="research-list">
+          <article class="research-card featured" data-tilt>
+            <div class="card-index">A</div><div class="project-visual"><img src="assets/art/kernel.webp" alt="手绘黄铜浑仪插画"><span class="visual-orbit"></span></div>
+            <div class="project-content"><div class="project-meta"><span>01 · SYSTEM</span><span>学生一作</span></div><h3>Agent-Kernel: A MicroKernel Multi-Agent System Framework for Adaptive Social Simulation Powered by LLMs</h3><p class="project-venue">Nature Computational Science（在投）</p><p class="resume-copy">简介：研发开源分布式大规模多智能体框架 Agent-Kernel。该框架采用模块化微内核架构，支持分布式环境下智能体规模的无限扩展。系统具备<strong>高动态适应性、灵活配置性、系统级行为校验机制及标准化插件复用能力</strong>，支持运行时环境调整与实时参数干预，确保模拟过程的科学性与可信度。基于该底层基础设施，大幅提升了多智能体系统的开发效率，仅耗时6人周即完成<strong>“赛博ZJU”万级智能体校园</strong>仿真模型搭建，并成功支撑了“Universe-25”等复杂群体演化与社会动态模拟实验。</p><div class="card-actions"><a href="https://arxiv.org/abs/2512.01610" target="_blank" rel="noopener">论文 ↗</a><a href="https://github.com/ZJU-LLMs/Agent-Kernel" target="_blank" rel="noopener">GitHub ↗</a><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div>
+          </article>
+          <article class="research-card" data-tilt>
+            <div class="card-index">B</div><div class="project-visual"><img src="assets/art/cells.webp" alt="手绘黄铜显微镜插画"><span class="visual-orbit"></span></div>
+            <div class="project-content"><div class="project-meta"><span>02 · AI4SCIENCE</span><span>学生一作</span></div><h3>scRAG: an Efficient Retrieval Augmented Generation System for scRNA-seq Data Analysis</h3><p class="project-venue">ICDE 2025 Best Demo Paper（全球仅两篇）（CCF-A）</p><p class="resume-copy">简介：开发了高效的检索增强生成（RAG）系统 scRAG，解决单细胞测序（scRNA-seq）数据分析中的批次效应与细胞分类难题。系统底层构建了<strong>基于 GPU 加速的向量数据管理组件</strong>，实现海量细胞图谱数据的高通量检索，其索引构建与相似性搜索效率较传统 CPU M-Tree 架构分别<strong>提升 20 倍与 3 倍以上</strong>。在核心算法流中，将高精度的检索参考数据与基础分类器输出融合构建 Prompt，利用 LLM 的推理与决策能力有效纠正分类错误并精准发现新细胞类型。</p><div class="card-actions"><a href="https://doi.org/10.1109/ICDE65448.2025.00352" target="_blank" rel="noopener">论文 ↗</a><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div>
+          </article>
+          <article class="research-card" data-tilt>
+            <div class="card-index">C</div><div class="project-visual"><img src="assets/art/hospital.webp" alt="手绘酒红色药瓶插画"><span class="visual-orbit"></span></div>
+            <div class="project-content"><div class="project-meta"><span>03 · COLLECTIVE INTELLIGENCE</span><span>学生一作</span></div><h3>OpenHospital: A Thing-in-itself Sandbox for Evolving and Benchmarking LLM-based Collective Intelligence</h3><p class="project-venue">已被<strong>浙江卫视、宁波晚报</strong>等多家媒体亮点报道。</p><p class="resume-copy">与<strong>阿里魔搭社区</strong>共同举办了碳硅AI诊疗挑战赛，全国高校的<strong>百余支</strong>队伍参与角逐。<br>简介：针对大模型面临的“数据墙”瓶颈，提出并构建了 OpenHospital 交互式医疗训练场 。该训练场开创了<strong>“本体”（Thing-in-itself）</strong>交互范式，让AI医生在与具有独立人格、动态反馈的AI患者博弈中实现“数据自产生”与能力进化，为基于大模型的群体智能提供了动态演化与量化基准测试的仿真环境。</p><div class="card-actions"><a href="https://arxiv.org/abs/2603.14771" target="_blank" rel="noopener">论文 ↗</a><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div>
+          </article>
+          <div class="research-more" id="research-more">
+            <article class="research-card compact" data-tilt><div class="card-index">D</div><div class="project-content"><div class="project-meta"><span>04 · EDGE INTELLIGENCE</span><span>学生一作</span></div><h3>面向边侧小模型性能增强的大小模型协同方法</h3><p class="project-venue">电子学报 （CCF-A）</p><p class="resume-copy">简介：针对已部署边侧垂域小模型难以更新参数、复杂推理能力受限的问题，提出云边协同推理框架 G-Boost。该方法将推理过程建模为树搜索，按步骤动态选择边侧 SLM 独立推理或 SLM-LLM 融合推理，并利用 PRM 与 MCTS 优化协同路径。该方法无需更新已部署小模型参数，即可有效增强其任务处理能力。</p><div class="card-actions"><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div></article>
+            <article class="research-card compact" data-tilt><div class="card-index">E</div><div class="project-content"><div class="project-meta"><span>05 · AI4SCIENCE</span><span>学生二作</span></div><h3>scAgent: Universal Cell Type Annotation via a LLM Agent</h3><p class="project-venue">Cell Pattern（在投）</p><p class="resume-copy">简介：scAgent是一个基于LLM的自主智能体，旨在解决基于单细胞RNA测序数据的细胞类型注释问题。与现有方法局限于特定组织不同，scAgent通过结合大模型和智能体组件，构建了一个通用的细胞注释框架，可以与用户进行自然语言交互，能够实现细胞注释的跨组织泛化、自动发现新细胞类型并高效扩展到新类型等。本文在囊括164种细胞类型和35个组织的近百万条数据上进行了广泛实验，scAgent在细胞注释精度的各指标上达到了最优，其中macro F1-score比次优方法提升了6.73%。</p><div class="card-actions"><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div></article>
+            <article class="research-card compact" data-tilt><div class="card-index">F</div><div class="project-content"><div class="project-meta"><span>06 · HUMAN-CENTERED AI</span><span>学生二作</span></div><h3>TrueAI: An AI-Enhanced Intervention to Prevent Fake News Spread Among Older Adults on Social Media</h3><p class="project-venue">CSCW 2025 （CCF-A）</p><p class="resume-copy">简介：主导设计基于双智能体（Dual-Agent）与 RAG 架构的自动化多步新闻鉴伪链路。构建“事实提问”智能体提取核心声称并生成问题 ，动态接入外部权威证据后，由“事实核查”智能体进行交叉验证与逻辑推理以判定真伪 。该系统配合实时干预弹窗，成功将目标群体虚假新闻转发率降低逾 34.4% 。</p><div class="card-actions"><a href="https://doi.org/10.1145/3715070.3749243" target="_blank" rel="noopener">论文 ↗</a><button class="copy-toggle" type="button" aria-expanded="false">展开摘要 <span>+</span></button></div></div></article>
+          </div>
+          <button class="show-more" type="button" aria-expanded="false" aria-controls="research-more"><span class="show-more-label">展开全部科研项目</span><span class="show-more-icon">↓</span></button>
+        </div>
+      </section>
+
+      <section class="experience section-block" id="experience" aria-labelledby="experience-title">
+        <div class="section-kicker"><span>03</span><i></i><span>THE PRACTICE HALL</span></div>
+        <div class="section-heading-row"><h2 id="experience-title">实习经历</h2><p>把研究放进真实系统，留下可运行的痕迹。</p></div>
+        <div class="experience-list">
+          <article class="experience-item" data-tilt><div class="experience-seal">A</div><div><div class="experience-head"><h3>阿里云通义实验室 - 大模型算法研发</h3><time>2025.02 — 至    今</time></div><ul class="resume-list"><li>作为核心贡献者，主导开发了Agent-Kernel框架、OpenHospital等。</li><li>针对单细胞研究中Marker Gene信息分散、更新滞后、人工整理成本高的问题，构建一个自动化的marker gene知识挖掘系统。系统整合正文、图表与附件材料，通过段落筛选+LLM信息抽取+标准化处理构建结构化知识库。从29000多篇文献中整理了超42万条基因-细胞关系，Marker Gene覆盖率达人工数据库的94%以上。下游应用中，细胞注释准确率最高提升至100%。</li></ul></div></article>
+          <article class="experience-item" data-tilt><div class="experience-seal">B</div><div><div class="experience-head"><h3>上海得物信息集团有限公司 - 数据智能研发</h3><time>2023.10 — 2024.01</time></div><ul class="resume-list"><li>面对业务侧取数门槛高、效率低的痛点 ，主导开发基于 RAG 与 LLM 的供应链智能问答系统 。核心负责处理 600+ 业务指标及维度元数据，并搭建基于 Milvus 的向量知识库实现高效召回 。针对复杂查询，创新设计“维度与枚举值交集匹配策略”，将候选指标从 Top 5 过滤至 Top 1，大幅提升语义检索准确率 。成功打通从自然语言输入到指标自动化交付的全流程，显著缩短业务取数耗时并提升决策效率 。</li></ul></div></article>
+        </div>
+      </section>
+
+      <section class="honors section-block" id="honors" aria-labelledby="honors-title">
+        <div class="section-kicker"><span>04</span><i></i><span>THE HALL OF HONOUR</span></div>
+        <div class="honor-panel"><div class="honor-medal"><span>✦</span><strong>ICDE</strong><small>2025</small></div><div><h2 id="honors-title">获奖情况</h2><p>ICDE 2025 Best Demo Paper Award</p></div><time>2025.05</time></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top"><span>刘沛根 · Peigen Liu</span><span>浙江大学软件学院 · 杭州，中国</span><a href="mailto:bacon_root@outlook.com">bacon_root@outlook.com ↗</a></div>
+      <div class="footer-bottom"><span>THE END OF THIS CHAPTER</span><a href="#top">回到顶部 ↑</a></div>
+    </footer>
+  </div>
 </body>
 </html>
