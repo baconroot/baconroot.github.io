@@ -37,6 +37,60 @@
     });
   }
 
+  const repo = document.querySelector('#agent-kernel .repo-link');
+  if (repo) {
+    const stars = repo.querySelector('.repo-stars');
+    const count = stars.querySelector('.star-count');
+    const endpoint = 'https://api.github.com/repos' + new URL(repo.href).pathname;
+    const interval = 90_000;
+    let nextUpdate = 0;
+    let timer;
+    let pending = false;
+
+    async function refreshStars() {
+      clearTimeout(timer);
+      if (document.hidden || pending) return;
+      if (Date.now() < nextUpdate) {
+        timer = setTimeout(refreshStars, nextUpdate - Date.now());
+        return;
+      }
+
+      pending = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      nextUpdate = Date.now() + interval;
+      try {
+        const response = await fetch(endpoint, {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+        });
+        if (response.status === 403 || response.status === 429) {
+          const reset = response.headers.get('x-ratelimit-remaining') === '0'
+            ? Number(response.headers.get('x-ratelimit-reset')) * 1000 : 0;
+          const retry = Number(response.headers.get('retry-after')) * 1000;
+          nextUpdate = Math.max(nextUpdate, reset || 0, Date.now() + (retry || 0));
+          return;
+        }
+        if (!response.ok) return;
+        const { stargazers_count: total } = await response.json();
+        if (!Number.isSafeInteger(total) || total < 0) return;
+        const formatted = total.toLocaleString('en-US');
+        count.textContent = formatted;
+        repo.setAttribute('aria-label', 'Agent-Kernel · GitHub · ' + formatted + ' Stars');
+        stars.hidden = false;
+      } catch {
+        // Leave the repository link and any previously confirmed count intact.
+      } finally {
+        clearTimeout(timeout);
+        pending = false;
+        if (!document.hidden) timer = setTimeout(refreshStars, Math.max(0, nextUpdate - Date.now()));
+      }
+    }
+
+    document.addEventListener('visibilitychange', refreshStars);
+    window.addEventListener('pageshow', refreshStars);
+    refreshStars();
+  }
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const art = document.querySelector('.frontispiece');

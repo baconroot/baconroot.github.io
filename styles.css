@@ -369,6 +369,17 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
 }
 @media print { .school { break-inside: avoid; } }
 
+.repo-link { display: inline-flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+.repo-stars {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3rem;
+  color: var(--gold-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.repo-stars svg { align-self: flex-start; margin-top: .22em; fill: currentColor; stroke-width: 1; }
+
 /* Publication metadata remains visible under each title. */
 .venue {
   display: flex;
