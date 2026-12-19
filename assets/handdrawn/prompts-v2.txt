@@ -1,0 +1,56 @@
+Hand-Drawn University Crests (v2) — Prompts & Specifications
+Generator: Gemini / Nano Banana (image-generator)
+Output Directory: /Users/bacon/Documents/个人材料/baconroot.github.io/assets/handdrawn/
+
+================================================================================
+UNIFIED STYLE BIBLE (SHARED ACROSS BOTH CRESTS)
+================================================================================
+- Style: Old-academy / vintage scholarly archival hand-drawn illustration — fine-nib deep Prussian-blue fountain pen ink linework, subtle ink hatching, and restrained translucent deep Prussian-blue watercolor washes with delicate natural pigment granulation.
+- Palette: Monochromatic deep Prussian-blue / indigo fountain pen ink & translucent watercolor wash only (matching classical university bookplate craftsmanship).
+- Background: 100% pure flat solid white (#FFFFFF) with clean, even margins on all four sides (suitable for mix-blend-mode: multiply with zero background box artifacts).
+- Structural Fidelity: Preserve 100% of each reference crest's complete outer circle / vertical oval ring, inner structure, central emblem, Chinese calligraphy, English lettering, and founding year (where present). No cropping, no extracting only the center motif, no removing text.
+- Strict Exclusions: No added shields, ribbons, stars, laurel wreaths, extra decorative rings, banners, sparkles, or extraneous elements outside or inside the crests.
+
+================================================================================
+1) zju-crest-v2.png
+================================================================================
+Dimensions: 1024 x 1024 px (1:1 square, PNG)
+Crest Shape & Margins: Circular crest (content bbox 859 x 863 px, ratio 0.995), centered with ~8% pure white margins all around.
+Reference Image:
+- /Users/bacon/.t3/userdata/attachments/1a14011e-20ff-46a2-b383-de35a760b4c5-53b0b48f-38cc-457a-a30f-535610702ff8.png
+
+Prompt:
+Redraw the ENTIRE circular Zhejiang University emblem from the reference image into a refined vintage scholarly old-academy hand-drawn illustration, rendered in fine-nib deep Prussian-blue fountain pen ink linework with subtle ink hatching and restrained translucent Prussian-blue watercolor wash, centered cleanly inside a 1:1 square composition with generous, even pure flat white (#FFFFFF) margins on all four sides so the entire outer circle is completely uncropped and surrounded by whitespace. Faithfully preserve EVERY element, proportion, and placement from the reference image: 1) Complete outer circular border rendered as a clean hand-inked deep Prussian-blue ring with subtle fountain-pen line variation and restrained watercolor pigment texture (completely omit and remove the faint grey rounded-rectangle UI border and bottom screenshot artifact from the reference). 2) Thin hand-inked deep Prussian-blue inner circular ring, open at the bottom gap where the year sits, matching the reference proportions exactly. 3) Central stylized soaring eagle motif facing right with five stepped horizontal wing feather tiers on each side tapering smoothly to the pointed tail tip at the bottom, rendered with crisp deep Prussian-blue fine-nib pen outlines, subtle hand-drawn ink cross-hatching along the edges and feathers, and restrained translucent deep ink-blue watercolor wash with delicate natural pigment granulation. 4) Upper curved traditional Chinese calligraphic characters "浙江大學" along the top arc between the outer and inner rings, faithfully reproducing the exact flowing calligraphic brushwork, positions, and proportions from the reference in deep Prussian-blue ink and restrained watercolor wash, crisp and legible. 5) Lower curved uppercase lettering "ZHEJIANG UNIVERSITY" cleanly spaced along the bottom arc inside the outer ring, spelled accurately letter-for-letter in crisp hand-inked deep Prussian blue. 6) The year "1897" curved cleanly in the open lower gap of the inner circle just below the eagle's tail in deep Prussian-blue ink. Monochromatic deep Prussian-blue / indigo fountain pen ink and restrained watercolor wash aesthetic only, matching classical university bookplate craftsmanship. Background must be 100% pure flat solid white (#FFFFFF) with zero paper texture tint, zero drop shadow, and zero framing. Do NOT add any shields, ribbons, stars, laurel wreaths, extra rings, banners, or decorative elements outside or inside the crest.
+
+Post-processing:
+- Converted from generator JPEG to lossless PNG with gentle near-white background normalization (neutral pixels RGB >= 240 smoothly lifted to #FFFFFF) to ensure pure #FFFFFF margins with zero JPEG compression halo under mix-blend-mode: multiply.
+
+================================================================================
+2) shu-crest-v2.png
+================================================================================
+Dimensions: 864 x 1152 px (3:4 portrait, PNG)
+Crest Shape & Margins: Tall vertical oval / elliptical crest (content bbox 724 x 952 px, ratio 0.761), centered with ~8.1% horizontal and ~8.7% vertical pure white margins.
+Reference Images:
+- Primary structure, vertical oval shape & content reference: /Users/bacon/.t3/userdata/attachments/1a14011e-20ff-46a2-b383-de35a760b4c5-ee366932-9cdd-4d4e-ae77-d31437d82c8a.png
+- Companion style & ink-watercolor texture anchor: zju-crest-v2 (generated master)
+
+Prompt:
+Redraw the entire vertical oval Shanghai University emblem from the first reference image in the exact hand-drawn vintage scholarly ink-and-watercolor illustration style of the second reference image.
+
+Preserve 100% of the structure, proportions, layout, central motif, Chinese calligraphy, and English lettering of the first reference image:
+- Overall shape: A tall vertical oval (ellipse, roughly 5:6 width-to-height ratio, NOT a circle), centered cleanly inside generous, even pure flat solid white (#FFFFFF) margins on all four sides with nothing cropped or touching the frame edges.
+- Outer oval ring: A crisp hand-inked deep Prussian-blue vertical oval border ring with fine fountain-pen outline variation and subtle Prussian-blue watercolor wash inside the stroke, matching the border line style of the second reference image.
+- White outer band text:
+  - Across the upper arc in the white band between the outer oval ring and the inner blue oval, faithfully reproduce the four simplified Chinese calligraphic characters "上海大学" ("上", "海", "大", "学" in flowing cursive brushwork exactly matching the first reference image), outlined with fine deep Prussian-blue fountain pen ink and filled with translucent deep Prussian-blue watercolor wash just like the Chinese characters in the second reference image.
+  - Along the lower-left, bottom, and lower-right arc in the white band, faithfully reproduce the uppercase sans-serif lettering "SHANGHAI UNIVERSITY" curved cleanly, evenly spaced, crisp and accurate letter-for-letter, rendered in fine deep Prussian-blue fountain pen outline filled with translucent Prussian-blue watercolor wash matching the English lettering style of the second reference image.
+- Inner vertical oval field & central pure white motif:
+  - The inner vertical oval is filled with a rich, translucent deep Prussian-blue watercolor wash featuring delicate natural pigment granulation and subtle fine ink cross-hatching, bordered by a crisp hand-inked deep Prussian-blue oval outline.
+  - Inside this deep Prussian-blue oval field, preserve the exact pure crisp white geometric magnolia blossom / left-facing dove emblem from the first reference image: (1) the broad pure white U-shaped outer cradle wrapping smoothly around the bottom and lower sides with inward-sloping top edges on the left and right arms; (2) the central tall S-curved pure white magnolia-petal and left-facing dove silhouette with a rounded bottom breast, a subtle pointed beak facing left, a tiny deep Prussian-blue dot eye, and an upward-sweeping right-curving petal/wing; and (3) the secondary pure white petal rising in the upper left. Every contour of these pure white shapes is sharply outlined in fine deep Prussian-blue fountain pen ink with only very delicate subtle ink edge accents so the white motif remains bright, crisp, and clean against the Prussian-blue watercolor field.
+
+Style, palette, and strict exclusions:
+- Strictly monochromatic deep Prussian-blue / indigo fountain pen ink and translucent Prussian-blue watercolor wash on a 100% pure flat solid white (#FFFFFF) background with zero paper grain, zero off-white tint, zero shadows, and no other colors (no gold, no red, no grey borders).
+- Do NOT make the crest circular; keep the tall vertical oval of the first reference image.
+- Do NOT add any year or numbers, shields, ribbons, stars, laurels, extra rings, or decorative flourishes. Do NOT alter, misspell, or omit "上海大学" or "SHANGHAI UNIVERSITY".
+
+Post-processing:
+- Converted from generator JPEG to lossless PNG with gentle near-white background normalization (neutral pixels RGB >= 240 smoothly lifted to #FFFFFF) to ensure pure #FFFFFF margins with zero JPEG compression halo under mix-blend-mode: multiply.
