@@ -526,7 +526,7 @@ html:lang(en) .degree { letter-spacing: 0; }
 
   .paper-list, .work-list { border-top: none; }
   .paper-row, .work-row {
-    grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: .5rem 0;
     padding-block: 1.55rem;
@@ -534,18 +534,25 @@ html:lang(en) .degree { letter-spacing: 0; }
   }
   .paper-row:hover, .work-row:hover { transform: none; }
   .paper-row:last-child, .work-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .paper-row > div, .work-row > div, .paper-heading, .work-heading { display: contents; }
-  .paper-heading h3, .work-heading h3, .venue, .resume-copy, .paper-links, .resume-list { grid-column: 1 / -1; }
-  .paper-heading h3, .work-heading h3 { grid-row: 1; }
+  .paper-row > div, .work-row > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .paper-heading, .work-heading { display: block; }
   .paper-heading h3 { font-size: clamp(1.38rem, 5.85vw, 1.65rem); line-height: 1.18; hyphens: none; }
-  .paper-icon, .work-row > img {
-    grid-area: 2 / 2;
-    width: 2.2rem;
-    height: 2.2rem;
-    margin-right: .28rem;
-    background: none;
+  .paper-icon, .work-row > img { display: none; }
+  .paper-heading h3::before, .work-heading h3::before {
+    content: "";
+    display: inline-block;
+    width: 1.42em;
+    height: 1.42em;
+    margin: -.2em .04em -.2em -.1em;
+    vertical-align: -.39em;
+    background: url("assets/handdrawn/paper-icon.webp") center / contain no-repeat;
+    mix-blend-mode: multiply;
   }
-  .paper-heading span, .work-heading time { grid-area: 2 / 3; }
+  .work-heading h3::before {
+    background-image: url("assets/handdrawn/work-icon-v2.webp");
+    vertical-align: -.32em;
+  }
+  .paper-heading > span, .work-heading time { display: block; margin-top: .5rem; }
   .venue { justify-content: center; align-items: center; margin: 0; text-wrap: balance; }
   .venue .prize { order: 1; flex-basis: 100%; }
   .resume-copy, .resume-list { margin-top: .45rem; text-align: start; }
