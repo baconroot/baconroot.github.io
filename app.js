@@ -234,22 +234,25 @@
           side: 'left',
           palette: PALETTES.navy,
           glyphs: buildGlyphSet(1),
-          climbSpeed: 28,
-          weaveFreq: 0.34,
-          phase: 0.4,
+          freqX: 0.41,
+          freqY: 0.24,
+          phaseX: 0.3,
+          phaseY: 0.55,
           cycleLen: 10.4,
           cycleOffset: 1.4,
           scaleRatio: 1.0,
-          wingspan: 220,
+          wingspan: 184,
           x: 0,
           y: 0,
           vx: 0,
-          vy: -28,
-          heading: 0, // 0 = straight UP (-Y) in top-down eagle frame
+          vy: -24,
+          heading: 0,           // always upright (-Y nose), gently banking into sweeps
           bank: 0,
           flap: 0,
           tipLag: 0,
           boost: 0,
+          wakeTimer: 0,
+          wakeIdx: 0,
           leftWake: [],
           rightWake: []
         },
@@ -257,22 +260,25 @@
           side: 'right',
           palette: PALETTES.bronze,
           glyphs: buildGlyphSet(2),
-          climbSpeed: 23,
-          weaveFreq: 0.29,
-          phase: 3.1,
+          freqX: 0.35,
+          freqY: 0.205,
+          phaseX: 2.4,
+          phaseY: -0.85,
           cycleLen: 12.2,
           cycleOffset: 5.8,
-          scaleRatio: 0.93,
-          wingspan: 205,
+          scaleRatio: 0.96,
+          wingspan: 170,
           x: 0,
           y: 0,
           vx: 0,
-          vy: -23,
+          vy: 18,
           heading: 0,
           bank: 0,
           flap: 0,
           tipLag: 0,
           boost: 0,
+          wakeTimer: 0,
+          wakeIdx: 0,
           leftWake: [],
           rightWake: []
         }
@@ -283,80 +289,134 @@
         const frontRect = frontispieceEl ? frontispieceEl.getBoundingClientRect() : null;
         bounds.leftEdge = rect.left;
         bounds.rightEdge = rect.right;
-        bounds.frontRight = frontRect && frontRect.bottom > 0 && frontRect.top < height
-          ? Math.max(rect.right, frontRect.right)
-          : rect.right;
-        bounds.frontBottom = frontRect ? frontRect.bottom + 24 : 0;
+        // Keep right corridor wall rock-steady across scrolling (never overlaps castle vignette)
+        bounds.frontRight = frontRect ? Math.max(rect.right, frontRect.right) : rect.right;
+        bounds.frontBottom = frontRect ? frontRect.bottom + 20 : 0;
 
         const leftGutter = bounds.leftEdge;
-        const rightGutter = width - bounds.rightEdge;
+        const rightGutter = width - bounds.frontRight;
         return Math.min(leftGutter, rightGutter) >= MIN_GUTTER && width >= MIN_VIEWPORT;
       }
 
-      // Bold & razor-sharp in the parchment margins; smoothly fades near prose & screen edges
-      function shade(px, py) {
-        const nearFront = py < bounds.frontBottom && bounds.frontBottom > 0;
-        const rightContent = nearFront ? bounds.frontRight : bounds.rightEdge;
-        const distFromContent = px < width * 0.5 ? bounds.leftEdge - px : px - rightContent;
-        const distFromEdge = Math.min(px, width - px);
-        const distY = Math.min(py, height - py);
-        const innerFade = clamp((distFromContent - 2) / 30, 0, 1);
-        const outerFade = clamp(distFromEdge / 12, 0, 1);
-        const vertFade = clamp(distY / 56, 0, 1);
-        return (0.04 + 0.78 * innerFade) * outerFade * vertFade;
+      // Rectangular side-margin flight box for each eagle (never leaves this rectangle)
+      function getBox(side) {
+        const padOuter = 8;
+        const padInner = 8;
+        const padTop = 18;
+        const padBottom = 18;
+        if (side === 'left') {
+          const left = padOuter;
+          const right = Math.max(left + 80, bounds.leftEdge - padInner);
+          return { left, right, top: padTop, bottom: Math.max(padTop + 140, height - padBottom) };
+        }
+        const left = Math.min(width - 88, bounds.frontRight + padInner);
+        const right = Math.max(left + 80, width - padOuter);
+        return { left, right, top: padTop, bottom: Math.max(padTop + 140, height - padBottom) };
+      }
+
+      // Full crisp contrast inside the rectangular box; strictly 0 outside the box
+      function shade(px, py, side) {
+        const box = getBox(side);
+        if (px < box.left || px > box.right || py < box.top || py > box.bottom) return 0;
+        const distX = Math.min(px - box.left, box.right - px);
+        const distY = Math.min(py - box.top, box.bottom - py);
+        const fx = clamp(distX / 10, 0, 1);
+        const fy = clamp(distY / 10, 0, 1);
+        return 0.82 * fx * fy;
+      }
+
+      function fontSizeFor(wingspan) {
+        // Match monospace advance (~0.62em) to column pitch so glyphs stay razor-sharp with zero overlap
+        return clamp(wingspan / (MAP_COLS * 0.62), 3.6, 10.6);
       }
 
       function updateSizes() {
-        const gutter = Math.min(bounds.leftEdge, width - bounds.rightEdge);
-        // Commanding top-down wingspan while leaving clean breathing room from prose
-        const baseSpan = clamp(gutter * 0.84, 134, 276);
         for (const eagle of eagles) {
-          eagle.wingspan = baseSpan * eagle.scaleRatio;
+          const box = getBox(eagle.side);
+          const boxW = box.right - box.left;
+          const boxH = box.bottom - box.top;
+          // Commanding top-down wingspan that fits comfortably inside its own rectangular box with weave room
+          const maxSpan = Math.min(boxW * 0.80, boxH * 0.36, 252);
+          eagle.wingspan = clamp(maxSpan * eagle.scaleRatio, 76, 252);
         }
       }
 
       function seedMotes() {
-        const gutter = Math.min(bounds.leftEdge, width - bounds.rightEdge);
-        const count = clamp(Math.floor((gutter * 2 * height) / 26000), 14, 34);
+        const leftBox = getBox('left');
+        const rightBox = getBox('right');
+        const area = ((leftBox.right - leftBox.left) + (rightBox.right - rightBox.left)) * height;
+        const count = clamp(Math.floor(area / 28000), 14, 32);
         const pool = ['·', ':', '0', '1', '+', '✦'];
         motes = Array.from({ length: count }, (_, idx) => ({
           side: idx % 2 === 0 ? 'left' : 'right',
-          u: 0.08 + Math.random() * 0.82,
-          y: Math.random() * height,
-          vy: 5 + Math.random() * 9,
+          u: 0.08 + Math.random() * 0.84,
+          y: 26 + Math.random() * Math.max(100, height - 52),
+          vy: 5 + Math.random() * 8,
           drift: 0.35 + Math.random() * 0.65,
           phase: Math.random() * TAU,
           ch: pool[idx % pool.length]
         }));
       }
 
-      function laneFor(eagle, yPos) {
-        const nearFront = eagle.side === 'right' && yPos < bounds.frontBottom && bounds.frontBottom > 0;
-        const leftBound = eagle.side === 'left' ? 10 : (nearFront ? bounds.frontRight : bounds.rightEdge) + 8;
-        const rightBound = eagle.side === 'left' ? bounds.leftEdge - 8 : width - 10;
-        const span = Math.max(80, rightBound - leftBound);
-        const midX = eagle.side === 'left'
-          ? leftBound + span * 0.48
-          : leftBound + span * 0.52;
-        return { leftBound, rightBound, span, midX };
+      // Compute exact safe center limits inside the box for the eagle's current heading
+      function safeCenterBounds(eagle, headingOverride) {
+        const box = getBox(eagle.side);
+        const fs = fontSizeFor(eagle.wingspan);
+        const glyphPad = fs * 0.65 + 4;
+        const halfW = eagle.wingspan * 0.51;
+        const halfH = (eagle.wingspan / MAP_ASPECT) * 0.54;
+        const h = headingOverride !== undefined ? headingOverride : eagle.heading;
+        const c = Math.abs(Math.cos(h));
+        const s = Math.abs(Math.sin(h));
+        const extX = c * halfW + s * halfH + glyphPad;
+        const extY = s * halfW + c * halfH + glyphPad + 4;
+        const midX = (box.left + box.right) * 0.5;
+        const midY = (box.top + box.bottom) * 0.5;
+        return {
+          box,
+          minX: Math.min(midX, box.left + extX),
+          maxX: Math.max(midX, box.right - extX),
+          minY: Math.min(midY, box.top + extY),
+          maxY: Math.max(midY, box.bottom - extY)
+        };
+      }
+
+      function computePatrolPoint(eagle, t) {
+        // Reserve full safe clearance at max bank tilt (0.22 rad) so the eagle glides smoothly inside its box
+        const lim = safeCenterBounds(eagle, 0.22);
+        const cx = (lim.minX + lim.maxX) * 0.5;
+        const cy = (lim.minY + lim.maxY) * 0.5;
+        const rx = Math.max(0, (lim.maxX - lim.minX) * 0.5);
+        const ry = Math.max(20, (lim.maxY - lim.minY) * 0.5);
+
+        const x = cx
+          + Math.sin(t * eagle.freqX + eagle.phaseX) * rx * 0.84
+          + Math.cos(t * eagle.freqX * 0.53 + eagle.phaseY) * rx * 0.16;
+        const y = cy
+          + Math.sin(t * eagle.freqY + eagle.phaseY) * ry * 0.86
+          + Math.sin(t * eagle.freqY * 0.5 + eagle.phaseX) * ry * 0.14;
+        return { x, y };
       }
 
       function initEagles() {
-        // Place left eagle in lower-mid third and right eagle in upper-mid third on first paint
-        const starts = [height * 0.66, height * 0.36];
-        eagles.forEach((eagle, idx) => {
-          eagle.y = starts[idx];
-          const lane = laneFor(eagle, eagle.y);
-          eagle.x = lane.midX + Math.sin(eagle.phase) * lane.span * 0.12;
-          eagle.vx = Math.cos(eagle.phase) * 14;
-          eagle.vy = -eagle.climbSpeed;
-          eagle.heading = clamp(Math.atan2(eagle.vx, -eagle.vy), -0.36, 0.36);
-          eagle.bank = 0;
+        for (const eagle of eagles) {
+          const p0 = computePatrolPoint(eagle, simTime);
+          const p1 = computePatrolPoint(eagle, simTime + 0.08);
+          eagle.x = p0.x;
+          eagle.y = p0.y;
+          eagle.vx = (p1.x - p0.x) / 0.08;
+          eagle.vy = (p1.y - p0.y) / 0.08;
+          eagle.heading = clamp(eagle.vx * 0.011, -0.22, 0.22);
+          const lim = safeCenterBounds(eagle);
+          eagle.x = clamp(eagle.x, lim.minX, lim.maxX);
+          eagle.y = clamp(eagle.y, lim.minY, lim.maxY);
+          eagle.bank = clamp(eagle.heading * 1.15, -0.28, 0.28);
           eagle.flap = 0.08;
           eagle.tipLag = 0.04;
+          eagle.wakeTimer = 0;
           eagle.leftWake = [];
           eagle.rightWake = [];
-        });
+        }
       }
 
       function projectPoint(eagle, nx, ny, isWing, isTail, side, spanU) {
@@ -367,13 +427,13 @@
 
         if (isWing) {
           const flex = spanU * spanU;
-          const bankScale = Math.cos(eagle.bank) * (1 - side * Math.sin(eagle.bank) * 0.24);
+          const bankScale = Math.cos(eagle.bank) * (1 - side * Math.sin(eagle.bank) * 0.22);
           // Overhead downstroke foreshortens wingspan slightly and sweeps primary tips aft with lag
-          const flapPull = 1 - 0.18 * Math.max(0, eagle.flap) * Math.pow(spanU, 1.5);
+          const flapPull = 1 - 0.16 * Math.max(0, eagle.flap) * Math.pow(spanU, 1.5);
           lx = lx * bankScale * flapPull;
-          ly = ly + halfW * (0.14 * eagle.flap * flex + 0.095 * eagle.tipLag * flex * spanU);
+          ly = ly + halfW * (0.13 * eagle.flap * flex + 0.085 * eagle.tipLag * flex * spanU);
         } else if (isTail) {
-          lx += eagle.bank * ny * bodyH * 0.26;
+          lx += eagle.bank * ny * bodyH * 0.24;
         }
 
         const cosH = Math.cos(eagle.heading);
@@ -384,14 +444,14 @@
         };
       }
 
-      function drawWake(wake, fontSize, color) {
-        if (wake.length < 2) return;
-        ctx.font = `600 ${Math.max(7.5, fontSize * 0.92).toFixed(1)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+      function drawWake(wake, fontSize, color, side) {
+        if (wake.length === 0) return;
+        ctx.font = `600 ${Math.max(6.8, fontSize * 0.92).toFixed(1)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
         ctx.fillStyle = color;
         for (let i = 0; i < wake.length; i++) {
           const pt = wake[i];
-          const ageT = (i + 1) / wake.length;
-          const a = ageT * ageT * shade(pt.x, pt.y) * 0.62;
+          const life = clamp(1 - pt.age / pt.dur, 0, 1);
+          const a = life * life * shade(pt.x, pt.y, side) * 0.58;
           if (a < 0.02) continue;
           ctx.globalAlpha = a;
           ctx.fillText(pt.ch, pt.x, pt.y);
@@ -399,12 +459,18 @@
       }
 
       function drawEagle(eagle) {
+        const box = getBox(eagle.side);
         const pal = eagle.palette;
-        const fontSize = clamp(eagle.wingspan / (MAP_COLS * 0.63), 5.6, 10.4);
+        const fontSize = fontSizeFor(eagle.wingspan);
 
-        // 1. Twin aerodynamic wingtip code-vortex trails
-        drawWake(eagle.leftWake, fontSize, pal.wake);
-        drawWake(eagle.rightWake, fontSize, pal.wake);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+        ctx.clip();
+
+        // 1. Twin aerodynamic wingtip code-vortex trails (always streaming aft in the updraft)
+        drawWake(eagle.leftWake, fontSize, pal.wake, eagle.side);
+        drawWake(eagle.rightWake, fontSize, pal.wake, eagle.side);
 
         // 2. Whisper-thin antique-brass vector leading edge arc (geek technical drafting accent)
         ctx.save();
@@ -415,7 +481,7 @@
           const sh = projectPoint(eagle, s * 0.14, -0.18, true, false, s, 0.03);
           const wr = projectPoint(eagle, s * 0.56, -0.26, true, false, s, 0.50);
           const tp = projectPoint(eagle, s * 0.96, -0.34, true, false, s, 0.96);
-          const a = shade(wr.px, wr.py) * 0.78;
+          const a = shade(wr.px, wr.py, eagle.side) * 0.78;
           if (a > 0.03) {
             ctx.globalAlpha = a;
             ctx.beginPath();
@@ -432,12 +498,14 @@
         for (let i = 0; i < glyphs.length; i++) {
           const q = glyphs[i];
           const { px, py } = projectPoint(eagle, q.nx, q.ny, q.isWing, q.isTail, q.side, q.spanU);
-          const a = shade(px, py) * q.alpha;
+          const a = shade(px, py, eagle.side) * q.alpha;
           if (a < 0.025) continue;
           ctx.globalAlpha = clamp(a, 0, 0.96);
           ctx.fillStyle = q.accent ? pal.accent : pal.glyph;
           ctx.fillText(q.ch, px, py);
         }
+
+        ctx.restore();
         ctx.globalAlpha = 1;
       }
 
@@ -446,9 +514,10 @@
         scrollVelocity *= Math.pow(0.08, dt);
 
         for (const m of motes) {
-          m.y -= (m.vy + scrollVelocity * 0.07) * dt;
-          if (m.y < -14) m.y = height + 14;
-          if (m.y > height + 14) m.y = -14;
+          const box = getBox(m.side);
+          m.y -= (m.vy + scrollVelocity * 0.06) * dt;
+          if (m.y < box.top + 8) m.y = box.bottom - 8;
+          if (m.y > box.bottom - 8) m.y = box.top + 8;
         }
 
         for (let i = ripples.length - 1; i >= 0; i--) {
@@ -456,77 +525,89 @@
           if (ripples[i].age >= ripples[i].dur) ripples.splice(i, 1);
         }
 
+        const wakeChars = ['·', ':', '0', '1', '~'];
+
         for (const eagle of eagles) {
-          // Graceful continuous upward thermal climb + subtle scroll updraft
-          const climbBoost = 1 + eagle.boost * 0.75;
-          eagle.y -= (eagle.climbSpeed * climbBoost + clamp(scrollVelocity * 0.22, -26, 26)) * dt;
+          const patrol = computePatrolPoint(eagle, simTime);
+          let targetX = patrol.x;
+          let targetY = patrol.y + clamp(scrollVelocity * 0.14, -28, 28);
 
-          // Seamless vertical wrap offscreen (never flips upside down)
-          const padY = eagle.wingspan * 0.38 + 40;
-          if (eagle.y < -padY) {
-            eagle.y = height + padY;
-            eagle.leftWake = [];
-            eagle.rightWake = [];
-          } else if (eagle.y > height + padY) {
-            eagle.y = -padY;
-            eagle.leftWake = [];
-            eagle.rightWake = [];
-          }
-
-          const lane = laneFor(eagle, eagle.y);
-          let targetX = lane.midX + Math.sin(simTime * eagle.weaveFreq + eagle.phase) * (lane.span * 0.11);
-
-          // Dignified thermal veer if the quill cursor approaches closely
+          // Dignified thermal veer if the quill cursor approaches closely (clamped inside box)
           if (pointer.active) {
             const dx = eagle.x - pointer.x;
             const dy = eagle.y - pointer.y;
             const dist = Math.hypot(dx, dy);
-            if (dist > 1 && dist < 175) {
-              targetX += (dx / dist) * ((175 - dist) / 175) * 34;
+            if (dist > 1 && dist < 165) {
+              const push = ((165 - dist) / 165) * 30;
+              targetX += (dx / dist) * push;
+              targetY += (dy / dist) * push;
               eagle.boost = Math.min(1, eagle.boost + dt * 1.4);
             }
           }
 
-          targetX = clamp(targetX, lane.leftBound + 34, lane.rightBound - 34);
-          const prevX = eagle.x;
-          eagle.x = lerp(eagle.x, targetX, 1 - Math.exp(-dt * 2.2));
-          eagle.vx = (eagle.x - prevX) / Math.max(dt, 0.001);
-          eagle.vy = -eagle.climbSpeed * climbBoost;
+          const lim = safeCenterBounds(eagle);
+          targetX = clamp(targetX, lim.minX, lim.maxX);
+          targetY = clamp(targetY, lim.minY, lim.maxY);
 
-          // Physical heading & aerodynamic banking matching actual S-curve motion
-          const targetHeading = clamp(Math.atan2(eagle.vx, -eagle.vy), -0.34, 0.34);
-          eagle.heading = lerp(eagle.heading, targetHeading, 1 - Math.exp(-dt * 4.0));
-          const targetBank = clamp(targetHeading * 1.15, -0.38, 0.38);
-          eagle.bank = lerp(eagle.bank, targetBank, 1 - Math.exp(-dt * 3.4));
+          const follow = 1 - Math.exp(-dt * 2.4);
+          const nextX = clamp(lerp(eagle.x, targetX, follow), lim.minX, lim.maxX);
+          const nextY = clamp(lerp(eagle.y, targetY, follow), lim.minY, lim.maxY);
 
-          // Authoritative raptor wingbeat bursts -> majestic outstretched soaring thermal glides
+          eagle.vx = (nextX - eagle.x) / Math.max(dt, 0.001);
+          eagle.vy = (nextY - eagle.y) / Math.max(dt, 0.001);
+          eagle.x = nextX;
+          eagle.y = nextY;
+
+          // Keep eagle always heroically upright, banking smoothly into horizontal weaves
+          const targetHeading = clamp(eagle.vx * 0.011, -0.22, 0.22);
+          eagle.heading = lerp(eagle.heading, targetHeading, 1 - Math.exp(-dt * 4.2));
+          const targetBank = clamp(targetHeading * 1.25, -0.32, 0.32);
+          eagle.bank = lerp(eagle.bank, targetBank, 1 - Math.exp(-dt * 3.6));
+
+          // Re-clamp after heading update so wingtips NEVER cross the rectangular box edge
+          const finalLim = safeCenterBounds(eagle);
+          eagle.x = clamp(eagle.x, finalLim.minX, finalLim.maxX);
+          eagle.y = clamp(eagle.y, finalLim.minY, finalLim.maxY);
+
+          // Stronger raptor wingbeats while climbing upward; broad regal glide while riding the updraft down
           eagle.boost = Math.max(0, eagle.boost - dt * 0.42);
           const u = ((simTime + eagle.cycleOffset) % eagle.cycleLen) / eagle.cycleLen;
           let beatAmp = 0;
-          let beatPhase = simTime * 4.4 + eagle.phase;
-          if (u < 0.36) {
-            const local = u / 0.36;
+          let beatPhase = simTime * 4.4 + eagle.phaseX;
+          if (u < 0.38) {
+            const local = u / 0.38;
             beatAmp = Math.sin(local * Math.PI);
             beatPhase = local * 3 * TAU;
           }
-          const combinedAmp = clamp(Math.max(beatAmp, eagle.boost * 0.9), 0, 1);
-          const glideTrim = Math.sin(simTime * 0.9 + eagle.phase) * 0.08;
-          eagle.flap = glideTrim + Math.sin(beatPhase) * combinedAmp * 0.95;
-          eagle.tipLag = Math.sin(beatPhase - 0.65) * combinedAmp * 0.98;
+          const climbEffort = clamp(-eagle.vy / 56, 0, 0.65);
+          const combinedAmp = clamp(Math.max(beatAmp * (0.50 + climbEffort * 0.78), eagle.boost * 0.92), 0, 1);
+          const glideTrim = Math.sin(simTime * 0.9 + eagle.phaseX) * 0.07;
+          eagle.flap = glideTrim + Math.sin(beatPhase) * combinedAmp * 0.94;
+          eagle.tipLag = Math.sin(beatPhase - 0.65) * combinedAmp * 0.96;
 
-          // Record twin wingtip airflow wakes
-          const wakeChars = ['·', ':', '0', '1', '~'];
-          const lt = projectPoint(eagle, -0.94, -0.22, true, false, -1, 0.96);
-          const rt = projectPoint(eagle, 0.94, -0.22, true, false, 1, 0.96);
-          const prevL = eagle.leftWake[eagle.leftWake.length - 1];
-          if (!prevL || Math.hypot(lt.px - prevL.x, lt.py - prevL.y) > 15) {
-            eagle.leftWake.push({ x: lt.px, y: lt.py, ch: wakeChars[eagle.leftWake.length % wakeChars.length] });
-            if (eagle.leftWake.length > 14) eagle.leftWake.shift();
+          // Advect twin wingtip wakes downward in the ridge slipstream (always trailing aft inside the box)
+          const box = finalLim.box;
+          const wakeWind = 46;
+          for (const wake of [eagle.leftWake, eagle.rightWake]) {
+            for (let i = wake.length - 1; i >= 0; i--) {
+              const pt = wake[i];
+              pt.age += dt;
+              pt.y += wakeWind * dt;
+              pt.x += Math.sin(simTime * 2.2 + i) * 3.5 * dt;
+              if (pt.age >= pt.dur || pt.y > box.bottom) wake.splice(i, 1);
+            }
           }
-          const prevR = eagle.rightWake[eagle.rightWake.length - 1];
-          if (!prevR || Math.hypot(rt.px - prevR.x, rt.py - prevR.y) > 15) {
-            eagle.rightWake.push({ x: rt.px, y: rt.py, ch: wakeChars[(eagle.rightWake.length + 2) % wakeChars.length] });
-            if (eagle.rightWake.length > 14) eagle.rightWake.shift();
+
+          eagle.wakeTimer += dt;
+          if (eagle.wakeTimer >= 0.095) {
+            eagle.wakeTimer = 0;
+            const lt = projectPoint(eagle, -0.94, -0.22, true, false, -1, 0.96);
+            const rt = projectPoint(eagle, 0.94, -0.22, true, false, 1, 0.96);
+            eagle.wakeIdx = (eagle.wakeIdx + 1) % wakeChars.length;
+            eagle.leftWake.push({ x: lt.px, y: lt.py, ch: wakeChars[eagle.wakeIdx], age: 0, dur: 1.25 });
+            eagle.rightWake.push({ x: rt.px, y: rt.py, ch: wakeChars[(eagle.wakeIdx + 2) % wakeChars.length], age: 0, dur: 1.25 });
+            if (eagle.leftWake.length > 15) eagle.leftWake.shift();
+            if (eagle.rightWake.length > 15) eagle.rightWake.shift();
           }
         }
       }
@@ -538,35 +619,31 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        // 1. Quiet parchment-margin floating code & star motes
+        // 1. Quiet parchment-margin floating code & star motes (strictly inside each box)
         ctx.font = '600 10px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
         for (const m of motes) {
-          const left = m.side === 'left';
-          const nearFront = !left && m.y < bounds.frontBottom && bounds.frontBottom > 0;
-          const minX = left ? 16 : (nearFront ? bounds.frontRight : bounds.rightEdge) + 16;
-          const maxX = left ? bounds.leftEdge - 16 : width - 16;
-          if (maxX <= minX) continue;
-          const mx = minX + m.u * (maxX - minX) + Math.sin(simTime * m.drift + m.phase) * 7;
-          const a = shade(mx, m.y) * 0.42;
+          const box = getBox(m.side);
+          const mx = box.left + 8 + m.u * Math.max(10, box.right - box.left - 16) + Math.sin(simTime * m.drift + m.phase) * 6;
+          const a = shade(mx, m.y, m.side) * 0.44;
           if (a < 0.02) continue;
           ctx.globalAlpha = a;
           ctx.fillStyle = m.ch === '✦' ? '#9c753c' : '#394451';
           ctx.fillText(m.ch, mx, m.y);
         }
 
-        // 2. Geek ASCII-star click ripples in the parchment margins
+        // 2. Geek ASCII-star click ripples (clipped cleanly to the clicked margin box)
         ctx.font = '600 10px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
         for (const rp of ripples) {
           const p = clamp(rp.age / rp.dur, 0, 1);
           const ease = 1 - Math.pow(1 - p, 3);
-          const rad = 12 + ease * 82;
-          const a = (1 - p) * (1 - p) * 0.54;
+          const rad = 12 + ease * 72;
+          const a = (1 - p) * (1 - p) * 0.56;
           const ringChars = '·:01+✦';
           for (let j = 0; j < 28; j++) {
             const ang = rp.rot + (TAU * j) / 28 + ease * 0.2;
             const rx = rp.x + Math.cos(ang) * rad;
             const ry = rp.y + Math.sin(ang) * rad * 0.78;
-            const ra = a * shade(rx, ry) * 1.3;
+            const ra = a * shade(rx, ry, rp.side) * 1.25;
             if (ra < 0.02) continue;
             ctx.globalAlpha = clamp(ra, 0, 0.74);
             ctx.fillStyle = j % 7 === 0 ? '#893c41' : '#9c753c';
@@ -574,7 +651,7 @@
           }
         }
 
-        // 3. Two large top-down spread-wing ASCII Golden Eagles
+        // 3. Two large top-down spread-wing ASCII Golden Eagles patrolling inside their boxes
         for (const eagle of eagles) {
           drawEagle(eagle);
         }
@@ -621,7 +698,15 @@
         if (active) {
           updateSizes();
           seedMotes();
-          if (!wasActive || eagles[0].x === 0) initEagles();
+          if (!wasActive || eagles[0].x === 0) {
+            initEagles();
+          } else {
+            for (const eagle of eagles) {
+              const lim = safeCenterBounds(eagle);
+              eagle.x = clamp(eagle.x, lim.minX, lim.maxX);
+              eagle.y = clamp(eagle.y, lim.minY, lim.maxY);
+            }
+          }
         }
         syncRunning();
       }
@@ -650,11 +735,13 @@
       window.addEventListener('pointerdown', e => {
         if (!active || reducedQuery.matches || e.button !== 0) return;
         if (e.target.closest('a, button, summary, input, textarea')) return;
-        const inLeft = e.clientX < bounds.leftEdge;
-        const inRight = e.clientX > bounds.rightEdge;
+        const leftBox = getBox('left');
+        const rightBox = getBox('right');
+        const inLeft = e.clientX >= leftBox.left && e.clientX <= leftBox.right;
+        const inRight = e.clientX >= rightBox.left && e.clientX <= rightBox.right;
         if (!inLeft && !inRight) return;
         if (ripples.length >= 4) ripples.shift();
-        ripples.push({ x: e.clientX, y: e.clientY, age: 0, dur: 0.95, rot: Math.random() * TAU });
+        ripples.push({ x: e.clientX, y: e.clientY, side: inLeft ? 'left' : 'right', age: 0, dur: 0.95, rot: Math.random() * TAU });
         for (const eagle of eagles) {
           if (Math.hypot(eagle.x - e.clientX, eagle.y - e.clientY) < 320) {
             eagle.boost = 1;
