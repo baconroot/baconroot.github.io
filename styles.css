@@ -13,7 +13,6 @@
   --red: #893c41;
   --brass: #9c753c;
   --rule: #d7cdbb;
-  --teal: #195970;
   --gold-ink: #805414;
   --serif: Cormorant, Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
@@ -85,12 +84,13 @@ h1 [lang="en"] { letter-spacing: -.047em; white-space: nowrap; }
 h1 [lang="zh-CN"] { font-size: .37em; font-weight: 500; letter-spacing: .08em; white-space: nowrap; }
 p { color: var(--body); line-height: 1.9; font-size: .96875rem; text-wrap: pretty; }
 .bio { margin-block: 1.15rem .85rem; }
-.bio p { line-height: 1.86; font-size: 1rem; }
+.bio p { color: #515b66; line-height: 1.86; font-size: 1rem; }
 .bio p + p { margin-top: .8rem; }
 .bio strong, .venue strong { font-weight: 700; color: var(--ink); }
-.bio .project { color: var(--teal); }
-.bio .press, .venue .press { color: var(--red); }
-.bio .prize, .venue .prize, .graduate-award .prize { color: var(--gold-ink); }
+.bio a:any-link { color: inherit; }
+.bio a:focus-visible { outline-color: currentColor; }
+.venue .press { color: var(--red); }
+.venue .prize, .graduate-award .prize { color: var(--gold-ink); }
 .keep, .bio .project a, .bio:lang(zh-CN) .prize a { white-space: nowrap; }
 .bio:lang(zh-CN) strong { line-break: strict; }
 .bio:lang(zh-CN) p { text-wrap: pretty; }
