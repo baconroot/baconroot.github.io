@@ -86,11 +86,11 @@ p { color: var(--body); line-height: 1.9; font-size: .96875rem; text-wrap: prett
 .bio { margin-block: 1.15rem .85rem; }
 .bio p { color: #515b66; line-height: 1.86; font-size: 1rem; }
 .bio p + p { margin-top: .8rem; }
-.bio strong, .venue strong { font-weight: 700; color: var(--ink); }
+.bio strong, .venue strong { font-weight: 700; }
+.venue strong { color: var(--ink); }
 .bio a:any-link { color: inherit; }
 .bio a:focus-visible { outline-color: currentColor; }
-.venue .press { color: var(--red); }
-.venue .prize, .graduate-award .prize { color: var(--gold-ink); }
+.bio strong, .venue .press, .venue .prize, .graduate-award .prize { color: var(--gold-ink); }
 .keep, .bio .project a, .bio:lang(zh-CN) .prize a { white-space: nowrap; }
 .bio:lang(zh-CN) strong { line-break: strict; }
 .bio:lang(zh-CN) p { text-wrap: pretty; }
