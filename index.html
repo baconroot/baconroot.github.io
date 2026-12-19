@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="Peigen Liu">刘沛根</title>
+  <script>
+    // Restore the clean address without requesting the cached homepage again.
+    const address = new URL(location.href);
+    if (address.searchParams.get("_direct") === "1") {
+      address.searchParams.delete("_direct");
+      history.replaceState(history.state, "", address.href);
+    }
+  </script>
   <meta name="description" content="刘沛根，浙江大学软件学院24级博士生，Agent-Kernel 核心贡献者，主导研发 OpenHospital，获 ICDE 2025 最佳演示论文奖。">
   <meta name="theme-color" content="#fbfaf6">
   <meta property="og:title" content="刘沛根"><meta property="og:description" content="浙江大学软件学院博士生 · Agent-Kernel 核心贡献者 · ICDE 2025 最佳演示论文奖"><meta property="og:type" content="profile"><meta property="og:url" content="https://baconroot.github.io/"><meta property="og:image" content="https://baconroot.github.io/assets/art/academy.jpg">

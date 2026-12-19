@@ -8,11 +8,16 @@
   <meta property="og:title" content="刘沛根 · Peigen Liu">
   <meta property="og:image" content="https://baconroot.github.io/assets/art/academy.jpg">
   <script>
-    location.replace("/" + location.search + location.hash);
+    // Bypass the cached root document that used to redirect here.
+    const home = new URL("/", location.origin);
+    home.search = location.search;
+    home.searchParams.set("_direct", "1");
+    home.hash = location.hash;
+    location.replace(home.href);
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=/?_direct=1"></noscript>
 </head>
 <body>
-  <a href="/">刘沛根 · Peigen Liu ↗</a>
+  <a href="/?_direct=1">刘沛根 · Peigen Liu ↗</a>
 </body>
 </html>
