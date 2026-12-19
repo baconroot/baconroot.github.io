@@ -20,7 +20,6 @@
     langButton.textContent = english ? '中' : 'EN';
     langButton.lang = english ? 'zh-CN' : 'en';
     langButton.setAttribute('aria-label', english ? '切换到中文' : 'Switch to English');
-    document.title = english ? 'Peigen Liu · 刘沛根' : '刘沛根 · Peigen Liu';
   }
 
   if (langButton) {
