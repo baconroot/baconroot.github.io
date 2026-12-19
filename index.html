@@ -12,7 +12,6 @@
   <script src="app.js?v=archive-4" defer></script>
 </head>
 <body id="top">
-  <canvas id="starfield" aria-hidden="true"></canvas>
   <a class="skip" href="#main">跳至正文</a>
   <header class="mast measure">
     <a class="signature" href="#top" aria-label="baconroot"><img src="favicon.svg" width="35" height="35" alt=""><span>baconroot</span></a>
@@ -27,8 +26,22 @@
     <section class="simple-section education-section" id="education" aria-labelledby="education-title">
       <h2 id="education-title">教育经历</h2>
       <div class="education-grid">
-        <article class="education-card flip-card" tabindex="0"><div class="education-card-inner"><div class="education-front"><img src="assets/handdrawn/zju-crest-v2.png" alt="浙江大学手绘校徽"><div class="education-name"><h3>浙江大学</h3><span>985 · 211 · 双一流</span></div><p>软件学院 · 电子信息 · 博士</p><time>2024.09 — 至今</time><small>点击查看主要荣誉</small></div><div class="education-back"><h3>浙江大学</h3><p>主要荣誉：优秀研究生、五好研究生等</p></div></div></article>
-        <article class="education-card flip-card" tabindex="0"><div class="education-card-inner"><div class="education-front"><img src="assets/handdrawn/shu-crest-v2.png" alt="上海大学手绘校徽"><div class="education-name"><h3>上海大学</h3><span>211 · 双一流</span></div><p>计算机工程与科学学院 · 智能科学与技术 · 本科</p><time>2020.09 — 2024.07</time><small>点击查看主要荣誉</small></div><div class="education-back"><h3>上海大学</h3><p>综合排名：1/61 （保研）<br>英语六级：560<br>主要荣誉：上海市优秀毕业生、优秀学生、学业一等奖学金、领导力奖学金等</p></div></div></article>
+        <article class="education-card">
+          <img src="assets/handdrawn/zju-crest-v2.png" alt="浙江大学手绘校徽">
+          <div class="education-name"><h3>浙江大学</h3></div>
+          <div class="education-tags"><span>985</span><span>211</span><span>双一流</span></div>
+          <p>软件学院 · 电子信息 · 博士</p>
+          <time>2024.09 — 至今</time>
+          <p class="education-honor">主要荣誉：优秀研究生、五好研究生等</p>
+        </article>
+        <article class="education-card">
+          <img src="assets/handdrawn/shu-crest-v2.png" alt="上海大学手绘校徽">
+          <div class="education-name"><h3>上海大学</h3></div>
+          <div class="education-tags"><span>211</span><span>双一流</span></div>
+          <p>计算机工程与科学学院 · 智能科学与技术 · 本科</p>
+          <time>2020.09 — 2024.07</time>
+          <p class="education-honor">综合排名：1/61 （保研）<br>英语六级：560<br>主要荣誉：上海市优秀毕业生、优秀学生、学业一等奖学金、领导力奖学金等</p>
+        </article>
       </div>
     </section>
 
@@ -38,12 +51,12 @@
         <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>Agent-Kernel: A MicroKernel Multi-Agent System Framework for Adaptive Social Simulation Powered by LLMs</h3><span>学生一作</span></div><p class="venue">Nature Computational Science（在投）</p><p class="resume-copy">简介：研发开源分布式大规模多智能体框架 Agent-Kernel。该框架采用模块化微内核架构，支持分布式环境下智能体规模的无限扩展。系统具备<strong>高动态适应性、灵活配置性、系统级行为校验机制及标准化插件复用能力</strong>，支持运行时环境调整与实时参数干预，确保模拟过程的科学性与可信度。基于该底层基础设施，大幅提升了多智能体系统的开发效率，仅耗时6人周即完成<strong>“赛博ZJU”万级智能体校园</strong>仿真模型搭建，并成功支撑了“Universe-25”等复杂群体演化与社会动态模拟实验。</p><div class="paper-links"><a href="https://arxiv.org/abs/2512.01610" target="_blank" rel="noopener">论文 ↗</a><a href="https://github.com/ZJU-LLMs/Agent-Kernel" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
         <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>scRAG: an Efficient Retrieval Augmented Generation System for scRNA-seq Data Analysis</h3><span>学生一作</span></div><p class="venue">ICDE 2025 Best Demo Paper（全球仅两篇）（CCF-A）</p><p class="resume-copy">简介：开发了高效的检索增强生成（RAG）系统 scRAG，解决单细胞测序（scRNA-seq）数据分析中的批次效应与细胞分类难题。系统底层构建了<strong>基于 GPU 加速的向量数据管理组件</strong>，实现海量细胞图谱数据的高通量检索，其索引构建与相似性搜索效率较传统 CPU M-Tree 架构分别<strong>提升 20 倍与 3 倍以上</strong>。在核心算法流中，将高精度的检索参考数据与基础分类器输出融合构建 Prompt，利用 LLM 的推理与决策能力有效纠正分类错误并精准发现新细胞类型。</p><div class="paper-links"><a href="https://doi.org/10.1109/ICDE65448.2025.00352" target="_blank" rel="noopener">论文 ↗</a></div></div></article>
         <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>OpenHospital: A Thing-in-itself Sandbox for Evolving and Benchmarking LLM-based Collective Intelligence</h3><span>学生一作</span></div><p class="venue">已被浙江卫视、宁波晚报等多家媒体亮点报道。</p><p class="resume-copy">与<strong>阿里魔搭社区</strong>共同举办了碳硅AI诊疗挑战赛，全国高校的<strong>百余支</strong>队伍参与角逐。<br>简介：针对大模型面临的“数据墙”瓶颈，提出并构建了 OpenHospital 交互式医疗训练场 。该训练场开创了<strong>“本体”（Thing-in-itself）</strong>交互范式，让AI医生在与具有独立人格、动态反馈的AI患者博弈中实现“数据自产生”与能力进化，为基于大模型的群体智能提供了动态演化与量化基准测试的仿真环境。</p><div class="paper-links"><a href="https://arxiv.org/abs/2603.14771" target="_blank" rel="noopener">论文 ↗</a></div></div></article>
-        <div id="research-more" class="research-more">
+        <div id="research-more" class="research-more is-open">
           <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>面向边侧小模型性能增强的大小模型协同方法</h3><span>学生一作</span></div><p class="venue">电子学报 （CCF-A）</p><p class="resume-copy">简介：针对已部署边侧垂域小模型难以更新参数、复杂推理能力受限的问题，提出云边协同推理框架 G-Boost。该方法将推理过程建模为树搜索，按步骤动态选择边侧 SLM 独立推理或 SLM-LLM 融合推理，并利用 PRM 与 MCTS 优化协同路径。该方法无需更新已部署小模型参数，即可有效增强其任务处理能力。</p></div></article>
           <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>scAgent: Universal Cell Type Annotation via a LLM Agent</h3><span>学生二作</span></div><p class="venue">Cell Pattern（在投）</p><p class="resume-copy">简介：scAgent是一个基于LLM的自主智能体，旨在解决基于单细胞RNA测序数据的细胞类型注释问题。与现有方法局限于特定组织不同，scAgent通过结合大模型和智能体组件，构建了一个通用的细胞注释框架，可以与用户进行自然语言交互，能够实现细胞注释的跨组织泛化、自动发现新细胞类型并高效扩展到新类型等。本文在囊括164种细胞类型和35个组织的近百万条数据上进行了广泛实验，scAgent在细胞注释精度的各指标上达到了最优，其中macro F1-score比次优方法提升了6.73%。</p></div></article>
           <article class="paper-row"><img class="paper-icon" src="assets/handdrawn/paper-icon.png" alt=""><div><div class="paper-heading"><h3>TrueAI: An AI-Enhanced Intervention to Prevent Fake News Spread Among Older Adults on Social Media</h3><span>学生二作</span></div><p class="venue">CSCW 2025 （CCF-A）</p><p class="resume-copy">简介：主导设计基于双智能体（Dual-Agent）与 RAG 架构的自动化多步新闻鉴伪链路。构建“事实提问”智能体提取核心声称并生成问题 ，动态接入外部权威证据后，由“事实核查”智能体进行交叉验证与逻辑推理以判定真伪 。该系统配合实时干预弹窗，成功将目标群体虚假新闻转发率降低逾 34.4% 。</p><div class="paper-links"><a href="https://doi.org/10.1145/3715070.3749243" target="_blank" rel="noopener">论文 ↗</a></div></div></article>
         </div>
-      </div><button class="show-more" type="button" aria-expanded="false" aria-controls="research-more"><span>更多研究</span></button>
+      </div>
     </section>
 
     <section class="simple-section" id="experience" aria-labelledby="experience-title"><div class="section-title-with-art"><h2 id="experience-title">实习经历</h2><img src="assets/handdrawn/internship-plate.png" width="1152" height="864" alt="齿轮、服务器和工程图纸的手绘插画"></div><div class="work-list">
