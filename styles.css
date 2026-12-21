@@ -298,14 +298,14 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
   letter-spacing: .025em;
 }
 .degree {
-  background: var(--ink);
+  background: var(--red);
   color: var(--paper);
   font: 600 .84rem/1.45 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   letter-spacing: .1em;
   padding: .18rem .55rem .18rem .65rem;
   border-radius: .25rem;
 }
-#shu-name .degree { background: var(--red); }
+#shu-name .degree { background: var(--ink); }
 .school time {
   grid-area: date;
   font-size: .91rem;
@@ -405,7 +405,7 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
 }
 .award-group h3 { font-size: 1rem; line-height: 1.8; }
 .award-group .degree { display: inline-block; }
-.award-group + .award-group .degree { background: var(--red); }
+.award-group + .award-group .degree { background: var(--ink); }
 .award-group ul { padding: 0; list-style: none; }
 .award-group li {
   display: grid;
