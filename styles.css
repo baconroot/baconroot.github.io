@@ -461,6 +461,7 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
   gap: .55rem;
   min-width: 0;
 }
+.software-icon-link { display: block; line-height: 0; }
 .software-item h3 {
   font-size: 1.65rem;
   line-height: 1.15;
@@ -468,7 +469,9 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
   color: var(--ink);
   transition: color var(--hover) ease;
 }
-.software-item:hover h3 { color: var(--red); }
+.software-item h3 a { color: inherit; }
+a.software-item:hover h3,
+.software-item h3 a:hover { color: var(--red); }
 .software-platform {
   color: #77501f;
   background: #fcf6e9;
@@ -478,6 +481,12 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
   line-height: 1.55;
   font-weight: 600;
   padding: .02rem .58rem;
+}
+.software-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-shrink: 0;
 }
 .software-link {
   display: inline-flex;
@@ -493,8 +502,10 @@ footer .addresses { margin-top: 1.2rem; column-gap: 1.8rem; }
 }
 .software-link svg { width: 1.08em; height: 1.08em; }
 .software-link .arrow { display: inline-block; transition: transform var(--hover) var(--ease-out); }
-.software-item:hover .software-link { border-color: var(--red); color: var(--red); }
-.software-item:hover .software-link .arrow { transform: translate(12%, -12%); }
+a.software-item:hover .software-link,
+a.software-link:hover { border-color: var(--red); color: var(--red); }
+a.software-item:hover .software-link .arrow,
+a.software-link:hover .arrow { transform: translate(12%, -12%); }
 .software-desc {
   margin-top: .48rem;
   color: var(--body);
@@ -670,6 +681,8 @@ html:lang(en) .degree { letter-spacing: 0; }
   .software-title-group { order: 1; justify-content: center; }
   .software-desc { order: 2; margin-top: 0; max-width: 28rem; text-wrap: balance; font-size: clamp(.94rem, 3.9vw, .99rem); }
   .software-link { order: 3; margin-top: .15rem; font-size: .9rem; min-height: 36px; }
+  .software-links { order: 3; justify-content: center; gap: 1.25rem; margin-top: .15rem; }
+  .software-links .software-link { order: unset; margin-top: 0; }
   footer { text-align: center; }
   footer .addresses { flex-direction: column; gap: 0; margin-top: .9rem; }
   .to-top { margin-top: .5rem; }
