@@ -16,8 +16,8 @@
   <meta name="theme-color" content="#fbfaf6">
   <meta property="og:title" content="刘沛根"><meta property="og:description" content="浙江大学软件学院博士生 · Agent-Kernel 核心贡献者 · ICDE 2025 最佳演示论文奖"><meta property="og:type" content="profile"><meta property="og:url" content="https://baconroot.github.io/"><meta property="og:image" content="https://baconroot.github.io/assets/art/academy.jpg">
   <link rel="icon" href="favicon.svg?v=archive-5" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=software-2">
-  <script src="app.js?v=birds-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=software-3">
+  <script src="app.js?v=birds-2" defer></script>
 </head>
 <body id="top">
   <canvas class="margin-sky" id="margin-sky" aria-hidden="true"></canvas>
@@ -26,8 +26,8 @@
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
       <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
     </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24">
-      <path d="M7.7 3H5a2 2 0 0 0-2 2.2A18 18 0 0 0 18.8 21a2 2 0 0 0 2.2-2v-2.7a2 2 0 0 0-1.7-2 13 13 0 0 1-2.9-.7 2 2 0 0 0-2.1.4l-1.4 1.4a15 15 0 0 1-5.3-5.3L9 8.7a2 2 0 0 0 .4-2.1A13 13 0 0 1 9 4.7 1.7 1.7 0 0 0 7.7 3Z"/>
+    <symbol id="icon-wechat" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="none" d="M9.1 3.4C4.7 3.4 1.2 6.35 1.2 10c0 2.08 1.15 3.93 2.94 5.14l-.74 2.22 2.58-1.29c.98.28 2.03.43 3.12.43.27 0 .54-.01.8-.03a6.1 6.1 0 0 1-.27-1.77c0-3.42 3.24-6.2 7.24-6.2.28 0 .56.01.83.04C16.97 5.56 13.4 3.4 9.1 3.4ZM6.45 7.45a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Zm5.3 0a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Zm4.95 2.4c-3.5 0-6.35 2.38-6.35 5.3 0 2.93 2.85 5.3 6.35 5.3.78 0 1.52-.12 2.21-.34l2.06 1.03-.58-1.78c1.45-.97 2.41-2.48 2.41-4.21 0-2.92-2.85-5.3-6.1-5.3Zm-2.15 3.45a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Zm4.3 0a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/>
     </symbol>
     <symbol id="icon-github" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.74.4-1.25.74-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.45 4.45 0 0 1 1.19 3.1c0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
@@ -66,7 +66,7 @@
         <div class="addresses">
           <a href="mailto:peigenliu@zju.edu.cn"><svg aria-hidden="true"><use href="#icon-mail"/></svg>peigenliu@zju.edu.cn</a>
           <a href="https://github.com/baconroot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
-          <a href="tel:+8619700768827"><svg aria-hidden="true"><use href="#icon-phone"/></svg><span data-en="+86 197 0076 8827">197 0076 8827</span></a>
+          <button type="button" class="wechat-copy" data-copy="bacon_root" aria-label="复制微信号 bacon_root" data-label="Copy WeChat ID bacon_root"><svg aria-hidden="true"><use href="#icon-wechat"/></svg><span>bacon_root</span></button>
         </div>
       </div>
       <div class="frontispiece"><picture>
@@ -285,7 +285,7 @@
       <div class="addresses">
         <a href="mailto:peigenliu@zju.edu.cn"><svg aria-hidden="true"><use href="#icon-mail"/></svg>peigenliu@zju.edu.cn</a>
         <a href="mailto:bacon_root@outlook.com"><svg aria-hidden="true"><use href="#icon-mail"/></svg>bacon_root@outlook.com</a>
-        <a href="tel:+8619700768827"><svg aria-hidden="true"><use href="#icon-phone"/></svg><span data-en="+86 197 0076 8827">197 0076 8827</span></a>
+        <button type="button" class="wechat-copy" data-copy="bacon_root" aria-label="复制微信号 bacon_root" data-label="Copy WeChat ID bacon_root"><svg aria-hidden="true"><use href="#icon-wechat"/></svg><span>bacon_root</span></button>
       </div>
     </div>
     <a class="to-top" href="#top" data-en="Back to top ↑">回到顶部 ↑</a>

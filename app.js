@@ -36,6 +36,26 @@
     });
   }
 
+  document.querySelectorAll('.wechat-copy').forEach(btn => {
+    let resetTimer;
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.copy;
+      if (!text) return;
+      const label = btn.querySelector('span');
+      const finish = () => {
+        if (!label) return;
+        clearTimeout(resetTimer);
+        label.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
+        resetTimer = setTimeout(() => { label.textContent = text; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish, finish);
+      } else {
+        finish();
+      }
+    });
+  });
+
   const repo = document.querySelector('#agent-kernel .repo-link');
   if (repo) {
     const stars = repo.querySelector('.repo-stars');
